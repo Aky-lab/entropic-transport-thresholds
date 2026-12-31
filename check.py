@@ -33,4 +33,9 @@ for t, expected in ((1,odds/(1+odds)),(0,.5)):
     assert np.max(abs(K.sum(axis=0)-.125))<2e-15
     match=K.reshape(4,2,4,2).sum(axis=(1,3)).trace()
     assert abs(match-expected)<1e-13
+    # Verify all 16 entries, including which off-diagonal matching is used.
+    reduced = K.reshape(4,2,4,2).sum(axis=(1,3))
+    target = (expected*np.eye(4)+(1-expected)*np.roll(np.eye(4),1,axis=0))/4
+    np.testing.assert_allclose(reduced, target, atol=1e-13, rtol=0)
+    np.testing.assert_allclose(K, K[np.arange(8)^1][:,np.arange(8)^1], atol=1e-14)
     print('probability',match,'analytic',expected)

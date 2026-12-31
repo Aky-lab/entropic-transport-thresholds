@@ -1,6 +1,6 @@
 # Two dimension thresholds for entropic optimal transport
 
-[Preprint v1.1](paper.pdf) · [LaTeX](source/main.tex) · [Changes](CHANGELOG.md)
+[Preprint v1.2](paper.pdf) · [LaTeX](source/main.tex) · [Changes](CHANGELOG.md)
 
 For squared Euclidean cost and arbitrary compactly supported marginals, entropic plans always converge in dimension one and can fail to converge from dimension two onward. Normalized potentials always converge through dimension two and can fail from dimension three onward.
 
@@ -10,7 +10,7 @@ AI agents developed the arguments and wrote the manuscript under Akram Younso’
 
 ## Verification
 
-The [Lean supplement](lean/README.md) verifies the planar scaling equations, potential convergence and exponential bounds. The entropy identification and the counterexamples are written proofs. Run `python check.py` with NumPy to check all eight contact coefficients and the two finite scaling calculations.
+The [Lean supplement](lean/README.md) verifies the planar scaling equations, potential convergence and exponential bounds. The entropy identification and the counterexamples are written proofs. Run `python check.py` with NumPy to check all eight contact coefficients and the two finite scaling calculations, including every entry of the reduced plans.
 
 ## Rebuild the PDF
 

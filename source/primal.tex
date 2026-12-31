@@ -147,25 +147,47 @@ $\exp(-D_{ij}/\eps_n)$ differs uniformly by $o(1)$ from
 where $s_B$ is the prefix sum. This follows from \eqref{eq:tangent} and
 $\sum_{m>n} l_m=o(l_n)$.
 
-Here is a useful leakage estimate. Couple equal labels within each prefix of
-length $n$, independently inside those cells. This has entropy $(n+2)\log 2$
-and mean slack $O(l_{n+1}^2)$. Thus the minimizing mean slack at $\eps_n$
-is $O(n l_n^2)$. Different parents have separation at least $l_{n-1}/2$
-for large $n$. By \eqref{eq:tangent}, the mass outside the retained rectangles
-is $O(n l_n^2/l_{n-1}^2)=o(1)$. The same estimates work at
-$\eps_n'=l_n l_{n-1}$, with bound $O(n l_n/l_{n-1})$. At this second temperature
-the retained kernel tends uniformly to $1$.
+\smallhead{Controlling the discarded mass}
+Write $E_n$ for the union of retained rectangles and $D$ for the slack.
+Subtracting the two marginal potentials from the cost changes the
+objective by a constant. For comparison, match the label and the first
+$n$ bits and couple the remaining tails independently. Each of the
+$4\cdot 2^n$ matched cells has mass $1/(4\cdot 2^n)$, so the density
+on their matched products is $4\cdot 2^n$. Within a cell the parameters
+differ by $O(l_{n+1})$. Optimality and nonnegativity of relative entropy
+therefore give, at either temperature,
+\[
+ \int D\,\dd\pi_\eps\le C l_{n+1}^2+\eps(n+2)\log 2 .
+\]
+On a nonedge the slack is bounded below by a positive constant. On
+an edge between different parents, the first unequal bit precedes $n$,
+so separation gives $|s-t|\ge l_{n-1}/2$ for large $n$. Thus
+\eqref{eq:tangent} gives $D\ge c l_{n-1}^2$ everywhere off $E_n$.
+Writing $r_n=l_n/l_{n-1}=2^{1-2n}$, we obtain
+\[
+ \pi_{\eps_n}(E_n^c)=O(n r_n^2),\qquad
+ \pi_{\eps_n'}(E_n^c)=O(n r_n),\qquad \eps_n'=l_n l_{n-1}.
+\]
+Both bounds tend to zero. These are total errors, already summed over
+all parents. At the second temperature $D/\eps_n'=O(r_n)$ uniformly
+on $E_n$, so the retained kernel converges uniformly to one.
 
+\smallhead{Recovering the matching weights}
 Apply Lemma~\ref{lem:local}. The two bit values can be flipped simultaneously,
 so after summing over them the finite scaling is that of the edge weights
 \[
  M_{ij}(s)=1+\exp(-h_{ij}(s))
 \]
 with uniform four-point margins. Indeed lifting the row and column factors
-of this smaller scaling, dividing the resulting entries on the larger graph
-by two, gives the required eight-point margins. At $\eps_n'$ the weights
+of this smaller scaling gives the entries
+$u_i K_{i\alpha,j\beta}v_j/2$ if the smaller matrix is $u_i M_{ij}v_j$.
+For fixed $\alpha$ the sum over $\beta$ of the kernel is $M_{ij}$,
+and likewise with the bits reversed. Thus every new margin is $1/8$,
+and summing both bits restores the smaller matrix. At $\eps_n'$ the weights
 are all $2$. A matrix on the cycle with uniform margins puts $w/4$ on $(i,i)$
-and $(1-w)/4$ on $(i+1,i)$. The cycle identity gives
+and $(1-w)/4$ on $(i+1,i)$. Take the product of the four diagonal entries divided by the product
+of the other four entries. Each row factor and each column factor
+occurs once above and once below, so cancellation gives
 \begin{equation}\label{eq:odds}
   \left(\frac{w(s)}{1-w(s)}\right)^4
   =\frac{\prod_i M_{ii}(s)}{\prod_i M_{i+1,i}(s)} .
