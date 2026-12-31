@@ -1,0 +1,6 @@
+# Changelog
+
+## v1.1 · 31 December 2026
+
+- Correct the velocity signs in Section 4.2. Include the planar Lean project and a numerical check of the matching weights.
+- Prepare the standalone preprint, source archive and reproduction instructions. Add project credit, AI disclosure and research support information.

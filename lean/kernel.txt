@@ -1,0 +1,2 @@
+replaying LDP with --fresh
+leanchecker exit code 0

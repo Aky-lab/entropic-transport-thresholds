@@ -1,0 +1,234 @@
+\section{Distance on trees and on the plane}\label{sec:tree}
+
+A real tree is a geodesic metric space in which any two points are joined
+by a unique simple arc, isometric to an interval. This allows infinitely
+many branch points. Here the cost is distance itself.
+
+\begin{thm}\label{thm:tree}
+For arbitrary Borel probabilities on a compact real tree, the entropic plans
+and the normalized potentials on the supports converge as $\eps\downarrow0$.
+There is a full LDP. The limiting potential difference along any oriented arc
+is obtained by integrating the negative sign of the net mass that must cross
+each cut in the forward direction, with zero integrand at balanced cuts.
+\end{thm}
+
+For a line, convergence of the plans is treated in Ley \cite{Ley}. The
+following proof works by following the mass that survives successive cuts.
+At a branch point it is necessary to remove a specific amount of mass from
+the projected diagonal.
+
+\subsection{Flows along an arc}
+Let $\gamma$ be a cluster plan, hence optimal. Two paths in its support cannot
+traverse a common segment of positive length in opposite directions. Swapping
+the destinations would reduce the sum of costs by at least twice the segment
+length, contrary to the crossed slack inequality. Fix an arc $I=[0,L]$
+and denote nearest projection onto it by $P$. The complementary components
+$C$ of the tree outside $I$ are open and countably many, each attached at
+a single point $z_C\in I$. Paths from a component to its exterior pass
+through its attachment. Paths from two of its points to the attachment
+share a positive terminal segment, since otherwise their joining arc
+would leave the component. Hence
+\[
+  \gamma(C\times C)=\min(\mu(C),\nu(C))=:m_C .
+\]
+Define the reduced measure
+\[
+  \eta=(P,P)_\#\gamma-\sum_C m_C\,\delta_{(z_C,z_C)}
+\]
+on $I^2$, with marginals $\alpha,\beta$ determined by the data. It is the
+projection of the restriction excluding all same-component pairs.
+For these remaining pairs the distance is the sum of the two heights above
+$I$ and the distance between the projections.
+
+For $s\le t$ write
+\[
+ H(s,t)=\eta([0,s]\times(t,L]),\qquad
+ F(s)=\alpha([0,s])-\beta([0,s]).
+\]
+No two-way traffic through a cut gives $H(s,s)=F(s)_+$, including when
+there is an atom at $s$. For $s\le z\le t$,
+\begin{equation}\label{eq:markov}
+ H(s,t)F(z)_+=H(s,z)H(z,t).
+\end{equation}
+Indeed on $\{P(x)\le z<P(y)\}$ the cost separates as
+$d(x,z)+d(z,y)$, so \eqref{eq:scaling} restricts to a product measure
+there. The rectangle identity passes to $\gamma$, as probabilities of
+fixed Borel rectangles converge under weak convergence with fixed marginals.
+This last fact follows by bounded continuous $L^1$ approximation of their
+two indicators. Removing same-component pairs changes no such rectangle.
+
+\begin{lem}\label{lem:traffic}
+If $H(s,t)>0$, then for each $s<z\le t$ the diagonal atom is
+\begin{equation}\label{eq:treeatom}
+  \eta\{(z,z)\}=\frac{\alpha\{z\}\beta\{z\}}{F(z)+\beta\{z\}} .
+\end{equation}
+The reduced diagonal in $(s,t]$ has no nonatomic part.
+\end{lem}
+\begin{proof}
+A path from the left of $z$ to strictly beyond $z$ occurs with positive mass.
+At $z$ each component of the tree with $z$ removed can carry traffic through
+$z$ in at most one direction. Collect components with net export on the
+source side, those with net import on the target side, and include $\{z\}$
+on both sides. Up to zero $\gamma$-mass, the product of those two sets is
+exactly the set of paths through $z$, including paths starting or ending
+there. Indeed any traffic entering and exiting the same component would
+contradict the no-opposite-paths property. On this rectangle distance
+separates through $z$, so $\gamma$ restricted there is a product by the
+same limit argument as above. Its total mass is $F(z)+\beta\{z\}$, since
+it comprises paths crossing to the right of $z$ from at or to its left,
+and those ending at projected $z$ after the removal of internal pairs.
+There can be no backward arrivals from the right, or backward departures
+to the left, because there is strictly through-going forward traffic.
+Among the through paths the row and column masses with projection $z$
+are precisely $\alpha\{z\}$ and $\beta\{z\}$. This proves \eqref{eq:treeatom}.
+
+For any Borel $B\subset (s,t]$ we have
+\begin{equation}\label{eq:diag}
+  H(s,t)\eta(B\times B)\le \alpha(B)\beta(B).
+\end{equation}
+Indeed take one pair $(x,y)$ with $P(x)\le s$, $P(y)>t$ and one pair
+$(x',y')$ projecting into $B\times B$ outside the excluded same-component
+pairs. Their distance sum is at least the sum after swapping destinations,
+by the height decomposition and the triangle inequality on the arc.
+For $\pi_\eps$ this bounds the product of the original densities by the
+product after the swap. Integrating bounds the product of the two masses
+by $\pi_\eps(P(x)\le s,P(y)\in B)\pi_\eps(P(x)\in B,P(y)>t)$, which is at
+most $\beta(B)\alpha(B)$ in the limit since these are crossing events.
+Convergence for the excluded countable union follows by truncation, the
+tail bounded by the fixed marginal masses. This proves \eqref{eq:diag}.
+Remove the atoms of $\alpha$ in $(s,t]$ and partition the remainder into
+sets of arbitrarily small $\alpha$-mass. Summing \eqref{eq:diag} bounds the
+remaining diagonal mass by an arbitrarily small number.
+\end{proof}
+
+\subsection{Uniqueness of the plan}
+Compare two cluster plans and their reduced measures $\eta_1,\eta_2$.
+If either $H_j(s,t)>0$ with $s<t$, then $F$ is bounded below by a positive
+constant on $[s,t]$. Also the left-limit net flux $F(z-)$ is bounded below
+by that constant for $s<z\le t$. We explain carefully why the diagonal
+formula holds for \emph{both} plans, even before knowing positivity of the other
+long crossing.
+
+At any such $z$, positive $F(z-)$ and $F(z)$ force incoming traffic from
+the left and outgoing traffic to the right. They rule out opposite traffic
+as before. The through-$z$ product rectangle in Lemma~\ref{lem:traffic}
+therefore exists for either plan, and gives both \eqref{eq:treeatom} and
+strictly positive mass from strictly left to strictly right by the product
+property. Thus for the second plan each interior $z$ also lies in a smaller
+open interval whose endpoints have positive long crossing. Countably many
+of these intervals suffice to cover $(s,t)$, so the diffuse diagonal vanishes
+there for both plans by \eqref{eq:diag}. The atom at $t$ is covered by the
+same vertex calculation.
+
+For a partition $s=z_0<\cdots<z_m=t$, put $B_i=(z_i,z_{i+1}]$. By absence
+of backward traffic at the right cut,
+\[
+ H_j(z_i,z_{i+1})
+   =F(z_i)-\beta(B_i)+\eta_j(B_i\times B_i).
+\]
+Equation \eqref{eq:markov} gives $H_j(s,t)$ as $F(s)$ times the product of
+$H_j(z_i,z_{i+1})/F(z_i)$. A sharper telescoping bound follows by propagating
+the recursion one cut at a time. The previous long crossing is at most
+$F(z_i)$ and each propagation factor is at most one, so
+\[
+ |H_1(s,t)-H_2(s,t)|\le
+ \sum_i|\eta_1(B_i\times B_i)-\eta_2(B_i\times B_i)|.
+\]
+The two diagonal restrictions agree. All remaining terms together are bounded
+by the two measures of the off-diagonal strip of width the mesh, tending
+to zero. This proves equality of all $H$ values. Reverse the orientation
+to treat the other direction.
+
+For completeness these data determine the entire coupling. On a given
+arc the $H$ values, the reversed crossings and fixed marginals determine
+the joint distribution function of the two projections (use monotone
+limits to change strict endpoints). In the tree choose a countable dense
+set and on each joining arc a countable dense collection of interior cuts
+of degree two that are atoms of neither marginal. Such cuts exist since
+branch points are countable, each determined by a triple from the dense
+set lying in different branches. Fix a root distinct from the chosen cuts
+and use the open component beyond each cut away from the root. These sets
+are nested or disjoint and separate points, since the cuts meet the interior
+of every nontrivial arc. They generate the Borel sets, by the standard Borel
+isomorphism theorem for a countable separating family. For any two cuts,
+extend their joining arc a little beyond each cut. Membership on either side
+is read from its projection except at the null cut points. A single cut
+is treated on any arc across it. Thus the joint masses on products of the
+generating sets are determined. Adjoin the empty set and the tree to get
+a generating intersection-stable family. Uniqueness follows, and therefore
+the full family of plans converges.
+
+\subsection{The potentials on a tree}
+Extend $f_\eps,g_\eps$ to the tree by the two integral formulas in
+Lemma~\ref{lem:basic}. These extensions are $1$-Lipschitz. Along the fixed arc
+set $D_\eps=(f_\eps-g_\eps)/2$. For almost every $z$ in its interior, the
+two sides of the cut partition the tree up to a marginal-null point.
+Write $A_-,A_+$ for the two integrals of
+$\exp((f_\eps(x)-d(x,z))/\eps)$ against $\mu$ on the two sides, and
+$B_-,B_+$ for the corresponding integrals with $g_\eps,\nu$. Differentiation
+along the arc gives
+\[
+ D_\eps'(z)=
+ \tfrac12\left(\frac{B_--B_+}{B_-+B_+}-
+                    \frac{A_--A_+}{A_-+A_+}\right)
+   =-\frac{F(z)}{(A_-+A_+)(B_-+B_+)},
+\]
+because $A_-B_+-A_+B_-$ is the exact excess of forward over reverse mass.
+In particular $D_\eps'=0$ wherever $F=0$, up to a length-null set. This
+property passes to derivatives of any uniform limit by weak-star convergence
+of the bounded derivatives.
+
+On a cut of positive net flow some optimal support path crosses forward.
+The limiting extensions satisfy $f(z)\le d(z,y)-g(y)$ for every target
+support point $y$, by the integral formula, and likewise on the other side.
+Equality at a contact $(x,y)$ and the Lipschitz bound therefore force
+$f(z)=d(z,y)-g(y)$ and $g(z)=d(x,z)-f(x)$ along its path. Away from the
+exceptional cuts this gives $D'=-1$ at positive flow and $D'=1$ at negative
+flow. Thus $D'=-\operatorname{sign} F$ almost everywhere on every arc.
+On either marginal support $f+g=0$ by the same contact calculation.
+The path integrals and normalization determine the pair on the supports.
+This proves Theorem~\ref{thm:tree}, including the LDP by Corollary~\ref{cor:ldp}.
+\hfill$\square$
+
+
+\subsection{Euclidean distance already fails in two dimensions}
+
+\begin{thm}\label{thm:distance}
+For the cost $|x-y|^p$ with any $p\ge1$, convergence of entropic plans for
+\emph{all} compactly supported marginals in $\R^d$ holds exactly when $d=1$.
+For $p=1$ a counterexample has both supports on two line segments each,
+with the two supports a positive distance apart.
+\end{thm}
+\begin{proof}
+For $p>1$ the strictly convex difference cost on the line has the usual
+increasing coupling by the strict rectangle inequality, including across zero.
+Off the diagonal its mixed Hessian is invertible, so Theorem~\ref{thm:plane}
+applies in higher dimensions. For $p=1$ the line is covered by
+Theorem~\ref{thm:tree}.
+
+In the plane use the bit law $\rho$ of Section~\ref{sec:primal} and put
+half the source mass on each $(s,i)$, $i=0,1$, and half the target mass
+on each $(t,j)$, $j=2,3$, using $\rho$ in the first coordinate throughout.
+After subtracting $j-i$ the slack is
+\[
+  \sqrt{(j-i)^2+(t-s)^2}-(j-i)
+    =\frac{(t-s)^2}{2(j-i)}+O(|t-s|^4).
+\]
+The entire two-by-two graph is allowed. At temperatures $l_n l_{n-1}$
+the branch law tends to independent uniform choices. At $l_n^2/R$ for fixed
+$R>0$ the two-bit calculation in Section~\ref{sec:primal} gives the scaling
+of the matrix with entries $M_R(j-i)=1+\exp(-R/(2(j-i)))$. All the leakage
+bounds apply with fixed multiplicative constants. The log odds ratio
+$2\log M_R(2)-\log M_R(1)-\log M_R(3)$ vanishes at $R=0$ and has derivative
+$1/12$ there. Thus for small fixed positive $R$ this is a different limiting
+branch law.
+\end{proof}
+
+The measures in this construction are transversely singular. In particular
+this example lies outside the density assumptions of Nutz and Zhong
+\cite{NZ}. Here the dual pair does converge. Indeed on all contact pairs
+with a fixed parameter $s$, both rows meet both columns in an optimal plan
+with independent branch choices. The common difference of any two limiting
+pairs is a function of $s$ alone, with increments bounded by a constant times
+$|s-t|^2$ by the crossed slack estimate on one branch pair. Apply
+Lemma~\ref{lem:sard} and Lemma~\ref{lem:gap}.

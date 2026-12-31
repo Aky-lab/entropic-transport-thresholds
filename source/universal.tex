@@ -1,0 +1,186 @@
+\section{An inverse problem for a fixed zero set}\label{sec:univ}
+
+We now fix all the marginal measures, and even the entire set of zero-cost
+tuples. Only the cost away from that set is variable. In this setting one
+can classify \emph{all} possible cluster sets of the primal plans.
+
+Let $X=\prod_{i=1}^k X_i$ be a product of compact metric spaces carrying
+probabilities $\mu_i$, at least two of which are atomless. Set
+$\lambda=\bigotimes_i\mu_i$ and let $\Pi$ denote the couplings of all $k$
+marginals. For a closed relation $Z\subset X$ put
+$\mathcal F_Z=\{\gamma\in\Pi:\gamma(Z)=1\}$.
+
+\begin{thm}[Exact realization]\label{thm:univ}
+Assume $\lambda(Z)=0$ and $\mathcal F_Z\ne\varnothing$. As $c$ varies over
+nonnegative continuous functions with zero set exactly $Z$, the possible
+weak cluster sets of the entropic minimizers are precisely the nonempty
+compact connected subsets of $\mathcal F_Z$. If the spaces are compact
+smooth manifolds, the same statement holds with $c$ required to be
+$C^\infty$ and flat to all orders on $Z$.
+\end{thm}
+
+Necessity follows as in Lemma~\ref{lem:basic}. In the multi-marginal case
+compactness, lower semicontinuity of entropy and strict convexity give
+existence, uniqueness and continuity at positive temperature by comparison
+with any finite-entropy competitor. Approximation by product cells is
+unchanged. This is the compactness obstruction seen for two marginals in
+\cite{Gwozdz}. The content here is its sufficiency with prescribed $Z$.
+
+\subsection{Small sets with exactly the right marginals}
+
+\begin{lem}\label{lem:core}
+Given $\gamma\in\mathcal F_Z$, an open neighborhood $V$ of $Z$ and $\eta>0$,
+for every sufficiently small $a>0$ there is a compact $B\subset V$ of
+$\lambda$-mass $a$ for which $\rho=\lambda|_B/a$ belongs to $\Pi$ and has
+bounded Lipschitz distance at most $\eta$ from $\gamma$.
+\end{lem}
+\begin{proof}
+Use a product metric given by the maximum of bounded compatible metrics.
+Take finite Borel partitions in each coordinate of small diameter with
+null boundaries (use a finite cover by balls with null boundary and successive
+differences). Take diameters below $\eta$ and small enough that closures of
+all product cells $Q$ with $\gamma(Q)>0$ lie in $V$. Such cells have positive
+$\lambda$-mass by the marginal condition. Write
+$\alpha_Q=a\gamma(Q)/\lambda(Q)$, which is less than one for sufficiently
+small $a$.
+
+On each of the first two atomless coordinate cells of positive mass choose
+a continuous real function uniform on $[0,1]$ under the normalized restriction.
+For completeness, on any compact metric space with an atomless probability
+there exists a continuous function with nonatomic distribution. Take
+a uniformly convergent sum of a countable separating family of continuous
+functions bounded by one, with independent uniform coefficients in
+$[0,2^{-j}]$. For each pair of distinct points equality has probability
+zero by conditioning on the other coefficients. Fubini gives zero collision
+probability for almost every choice of function. Applying its continuous
+distribution function gives the required uniform variable. This argument
+applies to the normalized cell restriction considered on the ambient compact
+space, so the resulting function is continuous even at the cell boundary.
+
+Denote these two variables by $u,v$. Inside $Q$ retain the band
+$(u+v)\bmod 1\in[0,\alpha_Q]$ on the unit circle. Its conditional probability
+given \emph{any one} coordinate is $\alpha_Q$ under the product law in $Q$.
+Take the finite union over positive cells and close it. This adds only a
+null set, since the cell boundaries and the preimages in the cells of the
+two endpoints of each band are null. The resulting $B$ has mass $a$, and
+the normalized restriction gives cell mass $\gamma(Q)$ with the original
+conditional one-coordinate marginals in each cell. Summing gives the desired
+marginals. Matching the coarse cell masses gives the distance bound.
+\end{proof}
+
+\subsection{One cost that controls every intermediate temperature}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{thm:univ}]
+Choose $\gamma_n$ in the desired continuum by Lemma~\ref{lem:chain}, using
+bounded Lipschitz distance. Starting with $V_0=X$, apply Lemma~\ref{lem:core}
+inside $V_{n-1}\cap\{\dist(\cdot,Z)<1/n\}$ with tolerance $1/n$.
+Write $B_n,a_n,\rho_n$ for the sets, masses and couplings, choosing
+$a_n/a_{n-1}\le 2^{-n}$, $a_0=1$. By regularity and $\lambda(Z)=0$ choose
+open sets
+\[
+  B_n\cup Z\subset V_n\subset\overline V_n\subset O_n
+    \subset V_{n-1}\cap\{\dist(\cdot,Z)<1/n\},\qquad
+  \lambda(O_n)\le(1+1/n)a_n .
+\]
+Choose $0\le\psi_n\le1$ equal to one on $\overline V_n$ and zero outside
+$O_n$, continuous or smooth as appropriate.
+
+Choose $L_n\uparrow\infty$ so that $\ee^{-L_n}\le a_{n+1}/(n+1)$.
+Choose positive levels $t_0>t_1>\cdots\to0$ so small successively that
+$L_n t_n/t_{n-1}\le 1/n$ and
+\begin{equation}\label{eq:costseries}
+ c=\sum_{n\ge1}(t_{n-1}-t_n)(1-\psi_n)
+\end{equation}
+converges in the desired topology. In the smooth case it suffices to impose
+$t_{n-1}\|1-\psi_n\|_{C^n}\le2^{-n}$, possible since all the cutoffs are
+already fixed. The resulting cost vanishes exactly on $Z$, and in the
+smooth case all jets vanish there by termwise differentiation.
+
+For $\beta=1/\eps$ put $w_0=\ee^{-\beta t_0}$ and
+$w_j=\ee^{-\beta t_j}-\ee^{-\beta t_{j-1}}$ for $j\ge1$.
+These are nonnegative and sum to one. With $B_0=O_0=X$ and $\rho_0=\lambda$,
+the nested cutoffs give
+\begin{equation}\label{eq:sandwich}
+  \sum_{j\ge0} w_j\ind_{B_j}\ \le\ \ee^{-\beta c}\
+       \le\ \sum_{j\ge0} w_j\ind_{O_j}.
+\end{equation}
+Indeed membership in $B_j$ forces $c\le t_j$, and being outside $O_{j+1}$
+forces $c\ge t_j$. For the lower bound one sums up to the largest index
+of membership, also allowing an infinite supremum. The $B_j$ need not
+be nested.
+
+Write $D=\sum w_j a_j$, $Z_\beta=\int\ee^{-\beta c}\dd\lambda$.
+The lower sum in \eqref{eq:sandwich} normalized by $D$ is the density of
+an \emph{exact} coupling $Q_\beta=\sum (w_j a_j/D)\rho_j$. For the normalized
+Gibbs law $P_\beta=\ee^{-\beta c}\lambda/Z_\beta$ we thus have
+\begin{equation}\label{eq:project}
+ \KL(\pi_\eps\Vert P_\beta)
+ \le \KL(Q_\beta\Vert P_\beta)\le \log(Z_\beta/D).
+\end{equation}
+The first inequality is exactly the entropic minimization and the second
+is pointwise domination.
+
+To control all temperatures, put $\beta_n=L_n/t_{n-1}$.
+For $\beta_n\le\beta\le\beta_{n+1}$ one has
+\[
+ \sum_{j<n}w_j\le\ee^{-L_n},\qquad
+ \sum_{j>n+1}w_j\le 1-\ee^{-L_{n+1}t_{n+1}/t_n}=o(1).
+\]
+In particular $D\ge(1-o(1))a_{n+1}$. In the \emph{weighted} sum for $D$
+the early terms contribute at most $a_{n+1}/(n+1)$ and the late terms at
+most $a_{n+2}$. Both are $o(D)$, uniformly in the interval. From
+\eqref{eq:sandwich} we conclude $Z_\beta/D\to1$. Equation \eqref{eq:project}
+and Pinsker's inequality give
+$\|\pi_\eps-Q_\beta\|_{\rm TV}\to0$.
+Hence throughout this interval the plan is weakly close to a convex
+combination of $\rho_n$ and $\rho_{n+1}$. Both are within vanishing bounded
+Lipschitz distance of $\gamma_n$. The plan thus tracks $\gamma_n$ on the
+entire interval, which proves exact equality of the cluster sets.
+\end{proof}
+
+\begin{cor}[Generic accumulation on the full face]\label{cor:generic}
+Under the hypotheses of Theorem~\ref{thm:univ}, a residual set of nonnegative
+continuous costs with zero set $Z$ has cluster set $\mathcal F_Z$. The same
+holds in the relative $C^\infty$ topology for costs flat on $Z$ on compact
+smooth manifolds.
+\end{cor}
+\begin{proof}
+In either case the cost space is Baire. It is the intersection of countably
+many relatively open positivity conditions on the compact sets at distance
+at least $1/j$ from $Z$, inside the closed nonnegative cone of functions
+vanishing on $Z$ (flat there in the smooth case).
+For each point of a countable dense subset of $\mathcal F_Z$, each tolerance
+$1/m$ and each $N$, require a visit within that tolerance for some
+$0<\eps<1/N$. This is open by continuity in the cost. It is dense as follows.
+Fix a cost $c$ and one realizing the whole face, $c_*$, which exists by
+convexity of $\mathcal F_Z$ and Theorem~\ref{thm:univ}. Replace $c$ by $c_*$
+near $Z$ using a cutoff, keeping $c$ outside a shrinking neighborhood. This
+converges to $c$ in the required topology. For the smooth assertion use
+cutoffs equal to one within distance $r$ and supported within distance $3r$
+with derivatives of order $j$ bounded by $C_jr^{-j}$. Such cutoffs follow
+by smoothing the indicator of an intermediate neighborhood in finitely many
+charts with a sufficiently small fixed multiple of $r$ as smoothing radius
+and using a partition of unity. Flatness gives decay of every derivative of
+$c-c_*$ faster than every power of $r$ there, by Taylor's theorem.
+
+For each fixed glued cost the proof of \eqref{eq:project} still works.
+Indeed on a fixed neighborhood of $Z$ the Gibbs densities before normalization
+agree. Outside it their integrals are exponentially small in $\beta$ by
+positivity and compactness. This is $o(D)$, since $Z_\beta/D\to1$ for $c_*$
+and $Z_\beta$ decays subexponentially by the positive mass of every sublevel
+neighborhood, or by the sets $B_j$. For the lower sum start at a fixed
+$j_0$ so large that all later $B_j$ are inside the region of agreement.
+This removes only exponentially small weight and leaves an exact coupling
+after normalization. The same full cluster set follows. Thus each visit
+condition is dense and their intersection proves the assertion.
+\end{proof}
+
+\smallhead{Example with an infinite-dimensional optimal face}
+Take both marginals to be uniform on the two-dimensional torus, with
+coordinates $(s,x)$ and $(t,y)$. Fix $Z=\{s=t\}$. Every optimum draws
+$s=t$ uniformly and then uses an arbitrary measurable family of couplings
+of the two uniform circle laws in $x,y$. There is a single smooth cost
+whose entropic plans accumulate on all of these optima. Another cost with
+the identical zero set and identical jets there can select any specified
+one of them. One can also choose a nonconvex continuum, for instance the
+circle of plans $t=s,\ y=x+\theta$ for a constant angle $\theta$.

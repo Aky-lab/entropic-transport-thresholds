@@ -1,0 +1,109 @@
+\section{Smooth curves in three dimensions}\label{sec:curves}
+
+\begin{thm}\label{thm:curves}
+There are two disjoint congruent $C^\infty$ embedded circles in $\R^3$ for
+which normalized arclength measures have nonconvergent entropic plans for
+$c(X,Y)=|X-Y|^2/2$. Every unregularized optimal coupling is singular relative
+to the product of the marginals.
+\end{thm}
+
+\begin{proof}
+Put $m=11/2$, $d=9/2$, and write $r(\phi)=m+d\cos\phi$,
+$u(\phi)=\sin\phi$. Let $\theta:[-1,1]\to[0,1]$ be smooth and strictly
+increasing, with positive derivative at the endpoints. We specify it below.
+Consider the curves
+\[
+ P_\pm(\phi)=r(\phi)
+ \big(\cos\theta(u(\phi)),\,\sin\theta(u(\phi)),\,\pm 1\big).
+\]
+The radius and angle recover both sine and cosine of $\phi$. The derivative
+of the radius is nonzero except at $0,\pi$, where the angular derivative
+is nonzero. These are therefore embedded circles, exchanged by reflection in
+the horizontal plane. Their arclength laws in the parameter are identical.
+After subtracting functions of the individual variables the cost is
+\begin{equation}\label{eq:cone}
+ -P_+(\phi)\cdot P_-(\psi)
+   = r(\phi)r(\psi)\big[1-\cos(\theta(u)-\theta(v))\big],
+ \qquad v=\sin\psi.
+\end{equation}
+This slack vanishes exactly for $u=v$, which a coupling can achieve.
+The angular law is atomless, so this set has product measure zero.
+
+\smallhead{Angles on a positive-length Cantor set}
+Take $0<a<1/2$ small. Starting with $[-a,a]$ remove centrally from each
+surviving interval at step $n\ge1$ a fraction $2^{-n-1}$ of its length.
+The compact remainder $F$ has positive length, and step-$n$ gaps have
+length comparable to $4^{-n}$. The normalized length on $F$ gives the left
+and right choices independent fair bits. As before put $l_n=\ell 2^{-n^2}$
+for small $\ell>0$. Give each step-$n$ gap a positive smooth bump in its
+interior, flat at both ends, of integral
+$l_n-\sum_{j>n} l_j$. Use rescalings of the same bump. The $k$th derivatives
+of these bumps are bounded by $C_k l_n4^{n(k+1)}$.
+Consequently their sum, extended by zero on $F$, is smooth and flat there.
+Extend this derivative positively outside $[-a,a]$, flat at $\pm a$ and
+positive at $\pm1$, and integrate to obtain $\theta$ with range in $[0,1]$.
+In particular $\theta'=0$ on $F$. On $F$ the angles equal
+$\theta(-a)+\sum l_n\xi_n$. Indeed the total assigned variation in a parent
+of depth $n$ is $\sum_{j>n}l_j$, by telescoping the gap integrals, and
+switching from its left child's left endpoint to the right child's left
+endpoint adds $l_{n+1}$.
+
+\smallhead{The two branches}
+In the $u$ coordinate the radii are
+$r_i(u)=m\pm d\sqrt{1-u^2}$, ordered increasingly, for $i=1,2$.
+Before normalization the two length densities for $-1<u<1$ are
+\[
+ \sqrt{2r_i'(u)^2+r_i(u)^2\theta'(u)^2}.
+\]
+On $F$ they agree and are $\sqrt{2}d |u|/\sqrt{1-u^2}$. Hence $F$ carries
+positive marginal mass with conditionally uniform branch labels. The
+conditional bit masses in a depth-$(n-1)$ parent converge uniformly to
+$(1/2,1/2)$ on $F\cap\{|u|\ge \delta\}$ for fixed $\delta>0$, in the sense
+of parents wholly in this region. This follows by uniform continuity and
+a positive lower bound for the common density there. Discarding parents
+meeting $(-\delta,\delta)$ costs a mass tending to zero as $\delta\downarrow0$
+after $n\to\infty$.
+
+\smallhead{Control of other angles}
+Use the two temperatures $l_n^2$ and $l_n l_{n-1}$. In either case a comparison
+coupling samples independently within matched angular intervals of length
+at most $\sqrt{\eps}$ from a uniform mesh. Its entropy is at most
+$\log(1+\eps^{-1/2})$, and its mean slack is $O(\eps)$. The minimizer thus
+has mean squared angular separation $O(\eps\log(1/\eps))$, by
+\eqref{eq:cone}. The resulting mass between distinct depth-$(n-1)$ parents
+in $F$ is $o(1)$, since $n^2 l_n/l_{n-1}\to0$.
+There is also $o(1)$ mass crossing between $F$ and its complement. Indeed
+approximate $\ind_F$ in the common marginal $L^1$ by a continuous function
+of $u$, then use that every limit has $u=v$. This step uses fixed marginals
+and does not require the boundary of $F$ to have measure zero.
+
+Apply Lemma~\ref{lem:local} on the retained parents in $F$, with both branches
+and both next bits as cells on each side. All four branch pairs are allowed.
+At $\eps=l_n^2$ the kernel is $1+o(1)$ on equal next bits and
+$\exp(-r_i(u)r_j(u)/2)+o(1)$ on distinct next bits, uniformly within a parent
+with representative $u$. At $\eps=l_n l_{n-1}$ all entries tend to $1$.
+Continuity of finite scaling permits replacing the bit margins by fair ones.
+As in Section~\ref{sec:primal}, the limiting conditional probability $w$ of
+equal branches on $F$ at the first temperature satisfies
+\[
+ \left(\frac{w(u)}{1-w(u)}\right)^2
+    =\frac{(1+\ee^{-r_1(u)^2/2})(1+\ee^{-r_2(u)^2/2})}
+        {(1+\ee^{-r_1(u)r_2(u)/2})^2}.
+\]
+At the second it is $1/2$. At $u=0$ the two radii are $1,10$, so the displayed
+ratio is strictly greater than $1$. Choose $a$ small enough to preserve this
+inequality throughout $[-a,a]$.
+
+More explicitly, the probabilities of the event that the source belongs to
+$F$ and the two branches agree tend to the integrals of these two functions
+against the source $u$-law restricted to $F$, by first fixing $\delta$ and
+then taking $\delta\downarrow0$. This event is a finite union of measurable
+rectangles. Its probabilities are continuous on the set of couplings in the
+weak topology, by approximating each side's indicator in its fixed marginal
+$L^1$ by continuous functions bounded by one. The two limiting probabilities
+are unequal. Thus the plans cannot converge.
+\end{proof}
+
+Smoothness here is intrinsic to the supports. These measures are singular
+in ambient volume. In particular the example is consistent with uniqueness
+for quadratic transport from an absolutely continuous source.

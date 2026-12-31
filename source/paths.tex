@@ -1,0 +1,88 @@
+\section{Brownian interpolation and interior observations}\label{sec:paths}
+
+Take compactly supported endpoints in $\R^d$ and $c(x,y)=|x-y|^2/2$.
+Draw $(x,y)$ from $\pi_\eps$ and independently a standard Brownian bridge
+$B^\circ$ from $0$ to $0$ in unit time. Consider the path
+\[
+  Z^\eps_t=(1-t)x+ty+\sqrt\eps\,B^\circ_t,\qquad 0\le t\le1 .
+\]
+This is the Brownian bridge mixture used in the dynamic Schrödinger problem
+\cite{Kato}. We take the formula as the definition also for singular endpoints.
+No finite entropy relative to an ambient Brownian path law is asserted in
+that case.
+
+\begin{thm}\label{thm:path}
+At any single fixed time $0<t<1$, weak convergence of the interpolants is
+equivalent to weak convergence of the endpoint plans. For any two fixed
+times $0<s<t<1$, a full LDP for their joint distribution is equivalent to
+uniform convergence of the normalized endpoint potentials. In dimension
+at least three, one example has a unique weak path limit but fails to have
+a full LDP at \emph{each} fixed interior time.
+\end{thm}
+\begin{proof}
+Every weak cluster plan gives the path law of the corresponding straight
+segments in the limit, since the bridge term tends to zero uniformly in
+probability. On the union of the supports of any two optimal plans the
+map $(x,y)\mapsto(1-t)x+ty$ is injective. Indeed crossed slack gives
+$(x-x')\cdot(y-y')\ge0$, so the squared norm of the image difference is at
+least $(1-t)^2|x-x'|^2+t^2|y-y'|^2$. The union is compact, so one interior
+distribution recovers the cluster plan.
+
+Along any convergent subsequence of potentials, the joint rate of the two
+observations $z,w$ is
+\begin{align}
+  J_{s,t}(z,w)&= A_s^f(z)+\frac{|w-z|^2}{2(t-s)}+A_{1-t}^g(w),
+   \label{eq:interior}\\
+  A_h^f(z)&=\min_{x\in X}\{|x-z|^2/(2h)-f(x)\}, \nonumber
+\end{align}
+where the second endpoint uses $Y$ instead of $X$. This follows by the
+product LDP for independent variables and contraction. The centered Gaussian
+bridge cost for the two prescribed observations given $x,y$ is the sum of
+the three quadratic travel costs over the successive time intervals minus
+$|x-y|^2/2$, by the Gaussian increment density conditioned on the endpoint.
+Adding the endpoint rate cancels this last term. The same calculation gives
+$A_t^f(z)+A_{1-t}^g(z)$ at one time.
+
+From \eqref{eq:interior} one recovers both $A$ functions up to opposite
+constants. For $0<h<1$,
+\[
+ f(x)=\inf_z\{|x-z|^2/(2h)-A_h^f(z)\}.
+\]
+The right side is at least $f(x)$ by definition, with equality at
+$z=(1-h)x+hy$ for any contact $(x,y)$, by the quadratic identity for a
+broken segment and feasibility of the pair. Every $x\in X$ has a contact.
+Thus normalization recovers the pair. Uniqueness of a full LDP rate along
+subsequences proves the two-time equivalence.
+
+For the last assertion use the quadratic construction of
+Theorem~\ref{thm:rough} with $K=\{p(u)=b(u-1/2):0\le b\le1\}$.
+The double cone in Lemma~\ref{lem:snow} shows that the linear functionals
+with vectors $a=(-1/2,1,0)$ and $b=(1/2,1,0)$ have strict maxima on $U$ at
+parameters $0,1$, respectively, with gaps bounded below by a positive constant
+times the chord length to the corresponding endpoint. This persists for
+$U+W$ and $U-W$ if $\delta$ is small, by \eqref{eq:snow} and the Hölder bound.
+Since $a\cdot b>0$ there is a positive definite symmetric matrix $M$ with
+$Mb=a$. For example in an orthonormal basis starting with $b/|b|$, prescribe
+the first column and row and take a sufficiently large scalar block on the
+orthogonal complement. Put $L=M^{1/2}$, $\theta=L b$. Apply $L$ to the
+source and $L^{-1}$ to the target. This changes squared distance only by
+one-variable terms, as it preserves the cross product $x\cdot y$. In direction
+$\theta$, the exposed points now have source parameter $0$ and target
+parameter $1$.
+
+Two limiting pairs differing by the nonconstant linear member of $K$ yield
+distinct one-time rates at each $t$. In fact as $z=R\theta$ with $R\to\infty$,
+the minimizers in $A_t^f$ and $A_{1-t}^g$ tend to the respective exposed
+points by compactness. Subtracting the minima for two pairs and bounding by
+evaluation at either minimizer shows the difference of the rates tends, up to
+sign, to $\kappa(p(1)-p(0))\ne0$. Opposite normalization constants cancel.
+Uniqueness of the endpoint plan gives the stated weak path limit.
+\end{proof}
+
+The path laws themselves satisfy a full LDP exactly when the endpoint
+potentials converge. Necessity follows by endpoint evaluation and
+Corollary~\ref{cor:ldp}. Sufficiency follows from the same product and
+contraction argument, now using Schilder's theorem and the continuous
+centering map $B_t\mapsto B_t-tB_1$ for the bridge. The rate on absolutely
+continuous paths with square integrable derivative and admissible endpoints
+is $\frac12\int_0^1|\dot z_t|^2\dd t-f(z_0)-g(z_1)$, and is infinite otherwise.

@@ -1,0 +1,243 @@
+\section{Prescribing the dual limits in dimension three}\label{sec:area}
+
+Let $\mathcal B$ be the set of real functions on $[0,1]$ with integral zero
+and Lipschitz constant at most one, given the uniform topology.
+
+\begin{thm}\label{thm:rough}
+Let $c$ be $C^2$ near a point at which the mixed Hessian has rank at least
+three. Fix arbitrarily small neighborhoods of its two coordinates.
+For any nonempty compact connected $K\subset\mathcal B$, there exist two
+embeddings $X,Y$ of $[0,1]$ in the respective neighborhoods, each satisfying
+\[
+ c_0\sqrt{|s-t|}\le |X(s)-X(t)|\le C_0\sqrt{|s-t|}
+\]
+and likewise for $Y$, with the following properties. Use the pushforwards
+of Lebesgue measure as marginals.
+\begin{enumerate}
+\item The unique optimal coupling is the law of $(X(t),Y(t))$.
+\item In these parameters the joint uniform cluster set of the normalized
+potentials is exactly
+\begin{equation}\label{eq:dualset}
+ \{(f_*- \kappa p,\,g_*+\kappa p):p\in K\}
+\end{equation}
+for fixed continuous $f_*,g_*$ and $\kappa>0$.
+\end{enumerate}
+In particular the full LDP fails whenever $K$ has more than one point.
+\end{thm}
+
+The main construction takes place along a curve whose squared chord lengths
+are comparable to parameter increments. On each dyadic interval we make a
+small excursion that fixes one integral exactly. The accumulated integrals
+determine the part of the local cost which changes sign under reversal.
+
+\subsection{Two elementary constructions}
+\begin{lem}\label{lem:chain}
+A nonempty compact connected subset of a metric space is the cluster set of
+a sequence in it whose successive distances tend to zero. For
+$K\subset\mathcal B$ as above one can take a sequence $p_n\in\mathcal B$,
+$p_0=0$, with cluster set $K$ in the uniform metric and
+$\Lip(p_n-p_{n-1})\to0$.
+\end{lem}
+\begin{proof}
+At stage $j$ visit a finite $1/j$-net, connecting the previous point and all
+visits by finite $1/j$-chains in the set. The equivalence classes for chain
+reachability are relatively open, so connectedness suffices. Repeat points
+if needed. For the second assertion insert $j$ equally spaced linear interpolation
+steps on each segment at stage $j$, including an initial connection from zero.
+Convexity preserves membership in $\mathcal B$. The interpolated points have
+uniform distance tending to zero from $K$, and each new difference has
+Lipschitz constant at most $2/j$.
+\end{proof}
+
+\begin{lem}[A concrete snowflake arc]\label{lem:snow}
+There is a map $U:[0,1]\to\R^3$ and constants $0<m<M$ such that
+\begin{equation}\label{eq:snow}
+ m\sqrt{|s-t|}\le |U(t)-U(s)|\le M\sqrt{|s-t|}.
+\end{equation}
+\end{lem}
+\begin{proof}
+We give a construction so that the ambient dimension is explicit.
+Take an even integer $k\ge100$, $N=2k^2$. Before scaling, follow the integer
+$x$-axis from $0$ to $N$. At each of the $N/2$ levels
+$N/4\le x<3N/4$ replace its one vertex by a path in the $yz$ grid
+$\{0,\dots,2k-1\}^2$ visiting $4k^2-1=2N-1$ vertices. Use the row-by-row
+snake from $(0,0)$ with its last vertex omitted, reversing the path on
+alternate levels. Consecutive levels join by unit steps in $x$ and the
+last path ends at $(0,0)$. The path is simple and has exactly
+$N+(N/2)(2N-2)=N^2$ unit edges.
+
+Scale by $1/N$ and replace each segment recursively by the same pattern,
+using a fixed similarity for each first-level segment with the prescribed
+ordered endpoints. The closed double cone
+\[
+ 0\le x\le1,\qquad |(y,z)|\le\tfrac14\min(x,1-x)
+\]
+contains all its first-level images. For the straight parts on the axis this
+follows by inclusion of the axial intervals. In the middle the transverse
+distance is at most $2\sqrt2 k/N+1/(8N)$ and the axial distance from either
+end is at least $1/4-2/N$, which suffices. Images at nonadjacent segments
+are separated by at least $3/(4N)$ since the lattice edges have distance at
+least $1/N$ and each cone has transverse radius at most $1/(8N)$.
+Adjacent cones meet only at their common vertex. The angle there between
+any two rays into the two cones is at least $\pi/2-2\arctan(1/4)>0$.
+
+Parametrize the limit by equal subintervals of length $N^{-2}$ at each
+subdivision. The piecewise replacement operator on continuous paths with
+fixed endpoints is a contraction in sup norm, so this gives a continuous
+self-similar map. At either endpoint distance is comparable to the square
+root of parameter distance, by stripping off repeated first or last
+subintervals and using positive separation from that endpoint on the
+other first-level cones. For two distinct parameters strip off their common
+initial intervals. Nonadjacent children then give the bounds by separation
+and bounded diameter. For adjacent children the angle estimate compares
+the chord length with the sum of distances to the common vertex, and the
+endpoint estimate gives the desired square root. Both sides scale by $1/N$
+per stripped level.
+\end{proof}
+
+\subsection{A prescribed antisymmetric increment}
+In the next lemma $U$ is fixed as above, and all implicit constants may
+depend on it. Write $\Delta F=F(t)-F(s)$, $r=|t-s|$, and for $0<r\le1/2$
+choose $N(r)$ by $2^{-N(r)-1}<r\le2^{-N(r)}$.
+
+\begin{lem}\label{lem:area}
+For the sequence of Lemma~\ref{lem:chain} and any $\delta>0$ there is a
+vector-valued $W$ with $\|W\|_\infty+[W]_{1/2}\le C\delta$ and a continuous
+real function $L$ such that
+\[
+ A_0(s,t)=U(s)\cdot W(t)-W(s)\cdot U(t)-\Delta L
+\]
+satisfies, uniformly,
+\begin{equation}\label{eq:A}
+ |A_0(s,t)|\le C\delta r,\qquad
+ A_0(s,t)=\delta\Delta p_{N(r)}+o(r)\quad (r\downarrow0).
+\end{equation}
+Here $[W]_{1/2}=\sup_{s\ne t}|\Delta W|/\sqrt r$.
+\end{lem}
+
+\begin{proof}
+Set $b_n=\delta(p_n-p_{n-1})$, $d_n=\Lip(b_n)$, so $d_n\le2\delta$ and
+$d_n\to0$. For $h=2^{-n}$ make $W_n$ piecewise linear, zero at all grid
+points of mesh $h$, such that on every grid cell $I=[u,v]$
+\begin{equation}\label{eq:increment}
+ 2\int_I U\cdot W_n'\dd x=b_n(v)-b_n(u),
+ \quad \|W_n\|_\infty\le C d_n\sqrt h,\quad
+ \Lip(W_n)\le C d_n/\sqrt h .
+\end{equation}
+Indeed, fix $0<\alpha<1/2$ with $2M\sqrt\alpha\le m/2$. Let $B$ be the
+average of $U$ over the first $\alpha h$ minus the average over the last
+$\alpha h$ in $I$. By \eqref{eq:snow}, $|B|\ge m\sqrt h/2$.
+Ramp from zero to $B(b_n(v)-b_n(u))/(2|B|^2)$ in the first piece, hold
+constant, then ramp back to zero in the last. This gives \eqref{eq:increment}.
+
+The series $W=\sum_{n\ge1} W_n$ converges uniformly. For $h\ge r$ sum the
+Lipschitz bounds times $r$, and for $h<r$ sum twice the sup bounds. These
+geometric sums give $[W]_{1/2}\le C\delta$. Define
+\[
+ L_n(t)=2\int_0^t U\cdot W_n'\dd x-U(t)\cdot W_n(t)-b_n(t)+b_n(0).
+\]
+Importantly,
+\begin{equation}\label{eq:cancel}
+  \|L_n-U\cdot W_n\|_\infty\le C d_n h .
+\end{equation}
+To see this cancel the full cells by \eqref{eq:increment}. In the last
+partial cell replace $U(x)$ by $U(x)-U(t)$ in the integral after subtracting
+the second copy of $U(t)\cdot W_n(t)$. The integral error and the partial
+increment of $b_n$ are both $O(d_n h)$. Thus $L=\sum_n L_n$ converges
+uniformly.
+
+Let $A_n$ denote the contribution from $W_n,L_n$. At coarse scales $h\ge r$,
+\[
+ A_n-\Delta b_n=\int_s^t
+      (U(s)+U(t)-2U(x))\cdot W_n'(x)\dd x,
+ \qquad |A_n-\Delta b_n|\le C d_n r\sqrt{r/h}.
+\]
+At fine scales $h<r$, \eqref{eq:cancel} gives
+\[
+ A_n=(U(s)-U(t))\cdot(W_n(t)+W_n(s))+O(d_n h),
+ \qquad |A_n|\le C d_n r\sqrt{h/r}.
+\]
+The two error sums are $O(\delta r)$ and are $o(r)$ as $r\to0$, since
+$d_n\to0$ and the weights decay geometrically in $|n-N(r)|$. The retained
+increments telescope to $\delta\Delta p_{N(r)}$ (empty sum for $r>1/2$).
+This proves \eqref{eq:A}.
+\end{proof}
+
+
+\subsection{From increments to a fixed smooth cost}
+\begin{proof}[Proof of Theorem~\ref{thm:rough}]
+For $c(x,y)=-x\cdot y$ the key identity can be read directly. Take
+$x=U+W$, $y=U-W$. The symmetric cost after removing the diagonal terms is
+$(|\Delta U|^2-|\Delta W|^2)/2$, and the antisymmetric cost is exactly
+$U(s)\cdot W(t)-W(s)\cdot U(t)$. Subtracting $\Delta L$ gives the increment
+of Lemma~\ref{lem:area}. Squared distance differs only by one-variable terms.
+
+Here are details that work for any of the stated costs. Restrict to
+three-dimensional affine slices through the point. In centered linear coordinates
+and after removal of pure terms, arrange $c_{xy}(0,0)=-\mathrm{Id}$ and
+$c(x,0)=c(0,y)=0$. Use $z=-c_x(x,y)$ as a coordinate instead of $y$.
+The implicit function theorem gives $y=Y_0(x,z)$ with differential
+$(\dot x,\dot z)\mapsto\dot z$ at zero. Put
+\[
+  x(t)=\tau(U(t)+W(t)),\quad z(t)=\tau(U(t)-W(t)),\quad
+  y(t)=Y_0(x(t),z(t)),
+\]
+for a small fixed scale $\tau>0$. By \eqref{eq:snow} and the Hölder bound
+on $W$, for sufficiently small $\delta$ and then $\tau$, both $x,y$ have
+the two-sided bounds claimed in the theorem. In fact
+$|\Delta y-\Delta z|\le o_{\tau\to0}(1)\tau\sqrt r$ uniformly by the
+differential estimate. Undoing the linear coordinate changes gives the
+embeddings $X,Y$.
+
+Write $C_0(s,t)=c(x(s),y(t))$, $q(t)=C_0(t,t)$. Removing $(q(s)+q(t))/2$
+leaves symmetric part
+\[
+ S(s,t)=\tfrac12(C_0(s,t)+C_0(t,s)-q(s)-q(t))
+   =\tfrac12\tau^2(|\Delta U|^2-|\Delta W|^2)+o_{\tau\to0}(1)\tau^2 r
+\]
+by the rectangular increment formula. Hence $a_0\tau^2 r\le S\le b_0\tau^2 r$
+for fixed $a_0>0,b_0<\infty$ independent of sufficiently small $\delta,\tau$.
+
+For the antisymmetric part, the trapezoid rule in the $x$ variable gives
+\begin{align*}
+ \tfrac12(C_0(s,t)-C_0(t,s))
+  &=\tfrac12\Delta q+\tfrac12(z(s)+z(t))\cdot\Delta x+E(s,t)\\
+  &=\tfrac12\Delta(q+z\cdot x)
+      +\tfrac12(z(s)\cdot x(t)-x(s)\cdot z(t))+E(s,t).
+\end{align*}
+For precision, in the first line the correction to $\Delta q/2$ is the
+negative of the average of the two $x$ increments at $y(s)$ and $y(t)$.
+Integrating their $x$ derivatives along the segment, the average differs
+from the average of the two diagonal endpoint derivatives by at most
+$C\omega(C\tau\sqrt r)\tau\sqrt r$. Here $\omega$ is a modulus of continuity
+of the second derivatives. This follows by expanding $c_x$ to first order
+at $(x(s),y(s))$ since the affine terms have exactly the same averages.
+Consequently $|E|\le C\omega(C\tau\sqrt r)\tau^2r$.
+
+Subtracting the one-variable difference
+$\Delta((q+z\cdot x)/2+\tau^2 L)$ leaves the cost
+$S+A$ with $A=\tau^2 A_0+E$. Choose $\delta$ and then $\tau$ small enough
+that $|A|\le a_0\tau^2 r/4$ and $\delta\le a_0/4$.
+Set $p_\eps=\tau^2\delta p_{N(\eps)}$ for $\eps<1/2$. Condition
+\eqref{eq:local} follows from \eqref{eq:A}. Indeed for
+$\zeta\eps\le r\le M'\eps$ the two dyadic indices differ by a bounded
+amount for fixed $\zeta>0,M'<\infty$, and successive Lipschitz differences
+tend to zero. For $r<\zeta\eps$ the scaled discrepancy is $O(\zeta)$.
+Let $\zeta\downarrow0$.
+
+Lemma~\ref{lem:track} now gives the claimed cluster set with
+$\kappa=\tau^2\delta$, after restoring all one-variable terms and
+normalizing. Every large dyadic index occurs. Positivity off the diagonal
+gives uniqueness of the plan. Corollary~\ref{cor:ldp} gives the LDP assertion.
+\end{proof}
+
+\smallhead{Size of the family}
+Taking $K=\mathcal B$ gives an infinite-dimensional convex set of limiting
+pairs. More generally, any compact metric continuum can occur up to homeomorphism.
+Indeed a countable dense sequence gives separating distance coordinates in
+$[0,1]$ after rescaling. Encode these coordinates as slopes on disjoint
+dyadic intervals of lengths $2^{-j}$, $j\ge1$, integrate starting at zero
+and subtract the mean. This gives a continuous injection into $\mathcal B$
+by summability of the interval lengths. Compactness makes it an embedding.
+The constructed marginals are atomless, with connected supports and masses
+of small balls centered there comparable to the square of the radius.

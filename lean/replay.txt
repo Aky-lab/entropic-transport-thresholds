@@ -1,0 +1,23 @@
+Lean (version 4.30.0, x86_64-w64-windows-gnu, commit d024af099ca4bf2c86f649261ebf59565dc8c622, Release)
+Mathlib commit c5ea00351c28e24afc9f0f84379aa41082b1188f
+Compiling Square.lean
+Compiling Balanced.lean
+'Selection.criticalImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.planarBalancedUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Gibbs.lean
+Compiling Contact.lean
+Compiling Joint.lean
+'Selection.planarCandidateUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Ascoli.lean
+Compiling Convergence.lean
+'Selection.planarSequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Scaling.lean
+Compiling Existence.lean
+'Selection.exists_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.unique_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling Planar.lean
+'Selection.planarTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compiling LDP.lean
+'Selection.planarTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Selection.planarLDP' depends on axioms: [propext, Classical.choice, Quot.sound]
+All requested modules compiled.

@@ -1,0 +1,86 @@
+\section{The compact problem}\label{sec:basic}
+
+Let $X,Y$ be the compact metric supports of Borel probabilities $\mu,\nu$, let
+$\lambda=\mu\otimes\nu$, and let $\Pi$ be the set of couplings. All costs in the paper
+are continuous and real valued. We use natural logarithms. Write
+\[
+  \pi_\eps=\arg\min_{\pi\in\Pi}
+  \left\{\int c\dd\pi+\eps\KL(\pi\Vert\lambda)\right\},
+  \qquad
+  \KL(\pi\Vert\lambda)=\int\log(d\pi/d\lambda)\dd\pi,
+\]
+with value $+\infty$ for the entropy unless $\pi\ll\lambda$.
+A potential pair will be normalized by $\int f\dd\mu=0$.
+The two other objects of interest are
+\begin{equation}\label{eq:scaling}
+ \frac{d\pi_\eps}{d\lambda}(x,y)=
+ \exp\big((f_\eps(x)+g_\eps(y)-c(x,y))/\eps\big),
+ \qquad I_\eps=c-f_\eps-g_\eps .
+\end{equation}
+Here and below a function of $x$ or $y$ alone is pulled back to the product without
+further notation. Adding such functions to a cost leaves $\pi_\eps$ unchanged,
+translates the pair by those functions up to normalization, and leaves $I_\eps$
+unchanged. This freedom will be useful in the constructions.
+
+\begin{lem}[Compact facts]\label{lem:basic}
+The pair in \eqref{eq:scaling} exists, is continuous, and is unique with our
+normalization. The plans and the normalized pairs are continuous in $\eps>0$
+in the weak and uniform topologies, respectively. Their joint cluster set at
+zero is nonempty, compact and connected. Every limit plan is optimal for the
+unregularized cost. Every limit pair satisfies
+\[
+ f+g\le c,\qquad f(x)+g(y)=c(x,y)
+ \quad\text{on the support of \emph{every} optimal plan}.
+\]
+\end{lem}
+\begin{proof}
+We include the compact argument for clarity. For $g\in C(Y)$ set
+$F(g)(x)=-\eps\log\int\exp((g(y)-c(x,y))/\eps)\dd\nu(y)$,
+and define $G(f)$ symmetrically. Both are continuous in the sup norm.
+Differences of $F(g)$ at $x,x'$ are bounded in absolute value by
+$\sup_y |c(x,y)-c(x',y)|$, independently of $g,\eps$. The normalized composition
+$F G$ followed by subtraction of the mean maps the compact convex set of
+mean-zero functions obeying this bound into itself. Schauder's fixed point theorem
+gives $f_\eps$. With $g_\eps=G(f_\eps)$, one marginal equation holds and the other
+is constant after division by the prescribed marginal. Total mass forces that
+constant to be one. For a finite-entropy competitor the excess objective is exactly
+$\eps\KL(\pi\Vert\pi_\eps)$. This proves optimality and uniqueness. Full support
+then gives uniqueness of the normalized factors.
+The modulus bound and the formula for $G$ give simultaneous compactness, and
+passing to limits at positive temperatures gives continuity. The same proof gives
+weak continuity in the cost for uniform convergence at fixed positive temperature.
+
+Any coupling is approximated weakly by replacing its restrictions to the rectangles
+of fine finite partitions by constant densities on them, preserving the mass of
+each rectangle. These approximations have finite entropy and the correct marginals.
+Comparison thus shows that the regularized values tend to the optimal cost and all
+limit plans are optimal. If a limiting pair violated $f+g\le c$, an open rectangle
+of positive reference mass would acquire divergent mass. Integrating
+\eqref{eq:scaling} in logarithmic form against $\pi_\eps$ shows that
+$\int f_\eps\dd\mu+\int g_\eps\dd\nu$ equals the regularized value.
+Consequently the limiting slack integrates to zero against any optimum, which
+proves the support assertion. Finally the cluster set is the nested intersection
+of the compact connected closures of the images of $(0,1/n]$.
+\end{proof}
+
+A large-deviation principle (LDP) here always has speed $1/\eps$ and is on the
+compact product of the supports. Its lower bound on open sets $G$ is
+$\liminf\eps\log\pi_\eps(G)\ge-\inf_G I$, and the reverse upper bound holds on
+closed sets with $\limsup$. The rate is lower semicontinuous.
+
+\begin{cor}[Rates and potentials]\label{cor:ldp}
+Along every sequence on which the normalized pairs converge uniformly, the
+plans satisfy an LDP with the continuous rate $I=c-f-g$. A full LDP is equivalent
+to convergence of the normalized pairs.
+\end{cor}
+\begin{proof}
+Uniform convergence of $I_\eps$ gives the upper bound by integration. For the
+lower bound take a small open neighborhood in $G$ of a point with nearly minimal
+rate and use full support. A full LDP must have the same rate on all subsequences,
+by uniqueness of the rate (apply the bounds on shrinking balls and their closures).
+Equality of the sums $f+g$ implies equality of the normalized pairs. Compactness
+finishes the proof.
+\end{proof}
+These facts specialize results of Nutz and Wiesel \cite{NW} and the compact
+large-deviation theory in \cite{BGN}. Weak convergence of the plans alone
+will turn out to be logically independent of convergence of the pairs.

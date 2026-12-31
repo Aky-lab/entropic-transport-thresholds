@@ -1,0 +1,103 @@
+\section{Recovering a potential from short displacements}\label{sec:track}
+
+This section gives an estimate in the opposite direction. A local
+asymmetry that is only of order $\eps$ at the typical displacement can
+produce a macroscopic change of the potentials. The point is to recover
+the sum of many small differences, even though the plan converges to the
+diagonal.
+
+Work on $[0,1]$ with Lebesgue marginals. Suppose
+\[
+  C(s,t)=S(s,t)+A(s,t),\quad S(t,s)=S(s,t),\; A(t,s)=-A(s,t),
+  \quad a|s-t|\le S(s,t)\le b|s-t|
+\]
+with $a>0$, finite $b$, and continuous costs. Let $\sigma_\eps$ be the
+entropic plan for $S$ and $\pi_\eps$ that for $C$.
+
+\begin{lem}[Tracking]\label{lem:track}
+Suppose $|A(s,t)|\le a|s-t|/4$, and let $p_\eps$ have zero mean and Lipschitz
+constant at most $a/4$. Put
+$R_\eps(s,t)=A(s,t)-p_\eps(t)+p_\eps(s)$. If, for every $M<\infty$,
+\begin{equation}\label{eq:local}
+ \sup_{|s-t|\le M\eps}|R_\eps(s,t)|/\eps\longrightarrow0 ,
+\end{equation}
+then
+\[
+  \KL(\sigma_\eps\Vert\pi_\eps)+\KL(\pi_\eps\Vert\sigma_\eps)\to0,
+  \qquad
+  \|f_\eps+p_\eps\|_\infty+\|g_\eps-p_\eps\|_\infty\to0 .
+\]
+\end{lem}
+
+\begin{proof}
+By symmetry $\sigma_\eps$ has density
+$u_\eps(s)u_\eps(t)\exp(-S(s,t)/\eps)$. For any interval $I$ of length at
+most $\eps$, $\ee^{-b}(\int_I u_\eps)^2\le |I|$. Partitioning the domain on
+each side of $s$ into intervals of length $\eps$ and summing a geometric series
+gives
+\[
+ \int u_\eps(t)\ee^{-S(s,t)/\eps}\dd t\le C_0\sqrt{\eps}.
+\]
+The marginal equation first gives $u_\eps(s)\ge c_0/\sqrt{\eps}$, and then,
+integrating over $|t-s|\le\eps$, gives $u_\eps(s)\le C_1/\sqrt{\eps}$ for
+$0<\eps<1$. In particular
+\begin{equation}\label{eq:density}
+ c_1\eps^{-1}\ee^{-b|t-s|/\eps}
+ \le \frac{d\sigma_\eps}{ds\,dt}
+ \le C_2\eps^{-1}\ee^{-a|t-s|/\eps}.
+\end{equation}
+
+Write $D_+=\KL(\pi_\eps\Vert\sigma_\eps)$ and
+$D_-=\KL(\sigma_\eps\Vert\pi_\eps)$. Subtract the log densities and
+integrate against the difference of the plans. All one-variable terms vanish,
+and $\sigma_\eps$ integrates the antisymmetric remainder to zero. Hence
+\begin{equation}\label{eq:KL}
+ D_++D_-=-\int R_\eps/\eps\dd\pi_\eps
+ \le \frac{1}{\eta} D_+
+   +\frac{1}{\eta}\log\int\ee^{-\eta R_\eps/\eps}\dd\sigma_\eps
+ \qquad(1<\eta<2).
+\end{equation}
+The inequality follows by nonnegativity of entropy relative to the normalized
+exponential tilt of $\sigma_\eps$. The last integral tends to one. Indeed
+\eqref{eq:local} deals with $|t-s|\le M\eps$, and the remaining integral is
+bounded by a constant times $\exp(-a(1-\eta/2)M)$ by \eqref{eq:density}.
+This proves both entropy limits. Likewise
+$\int |R_\eps|/\eps\dd\sigma_\eps\to0$.
+
+For $L=\log(d\pi_\eps/d\sigma_\eps)$, we have
+$\int L_+\dd\sigma_\eps\le\int(\ee^L-1)_+\dd\sigma_\eps\to0$ by Pinsker's
+inequality, and $\int L\dd\sigma_\eps=-D_-\to0$. Thus $L$ goes to zero
+in $L^1(\sigma_\eps)$. Taking its antisymmetric part, writing
+$D=(f_\eps-g_\eps)/2$ and $v=D+p_\eps$, gives
+\[
+ \frac{L(s,t)-L(t,s)}2
+   =\frac{v(s)-v(t)-R_\eps(s,t)}{\eps}.
+\]
+Consequently the lower bound in \eqref{eq:density} yields
+\begin{equation}\label{eq:var}
+ \eps^{-2}\iint_{|t-s|\le\eps}|v(s)-v(t)|\dd s\dd t\to0 .
+\end{equation}
+Divide the interval into $\lceil 2/\eps\rceil$ equal cells. The sum of the
+absolute differences of consecutive cell averages is bounded by a fixed
+multiple of the left side of \eqref{eq:var}, by averaging on adjacent cells.
+The functions $v$ are equicontinuous, so the cell oscillations tend uniformly to
+zero. It follows that $\osc v\to0$. Finally $C$ vanishes precisely on the
+diagonal and is positive elsewhere. The unique optimum is diagonal, so
+Lemma~\ref{lem:basic} gives $f_\eps+g_\eps\to0$ uniformly on the diagonal.
+The mean normalization now proves both assertions.
+\end{proof}
+
+\smallhead{A short example}
+For $0<r\le1$ let $B(r)=\frac14\sin(\log\log(\ee/r))$. The continuous extension
+of
+\[
+ C(s,t)=|s-t|+(t-s)B(|s-t|)
+\]
+is Lipschitz since $rB'(r)$ is bounded. Use
+$p_\eps(t)=B(\eps)(t-1/2)$. On $\delta\eps\le r\le M\eps$,
+$|B(r)-B(\eps)|\to0$ uniformly for every $\delta>0$. On $r<\delta\eps$
+the scaled error is at most $\delta/2$. This proves \eqref{eq:local}.
+The plans converge to the diagonal, the normalized first potentials have
+the entire interval $\{t\mapsto z(t-1/2): |z|\le1/4\}$ as cluster set,
+and there is no full LDP. The next section achieves this freedom for a
+fixed smooth cost, including the ordinary quadratic cost in dimension three.

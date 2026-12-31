@@ -1,0 +1,187 @@
+\section{An oscillating plan in the plane}\label{sec:primal}
+
+\begin{thm}\label{thm:plane}
+At any interior point where a $C^2$ cost has mixed Hessian of rank at least two,
+there are atomless compactly supported marginals in arbitrarily small prescribed
+neighborhoods of the two coordinates for which $\pi_\eps$ fails to converge.
+In particular, this happens for squared distance in the plane, where the dual
+potentials nevertheless converge.
+\end{thm}
+
+The proof uses four source arcs and four target arcs. Each source arc touches
+two target arcs at equal parameter. At some temperatures a pair of very close
+parameter values looks like a single value. At others, resolving the two values
+changes the relative masses on the two matchings around the cycle.
+
+\subsection{Finite scaling inside small sets}
+Let $G$ be a finite bipartite graph. Given positive weights $K_{ij}$ on its
+edges and positive probability vectors $a,b$ admitting a feasible matrix
+strictly positive on every edge, write $\mathcal S_G(K;a,b)$ for the unique
+matrix $P$ with these margins of the form $P_{ij}=u_i K_{ij}v_j$ on $G$
+and zero elsewhere, with positive factors. Indeed minimize
+$\sum P_{ij}\log(P_{ij}/K_{ij})$ with the given margins. Moving toward a
+strictly positive feasible matrix excludes zeros by the infinite one-sided
+slope, and finite-dimensional multipliers give the asserted form.
+Strict convexity proves uniqueness.
+
+\begin{lem}[Local scaling]\label{lem:local}
+Suppose for each $n$ we have disjoint parent sets on the two sides, indexed by
+$B$, of matching masses $m_B>0$, with $\sum_B m_B\le1$. Split each parent into
+finitely many cells with relative masses $a_B,b_B$. Retain the rectangles
+within matched parents corresponding to edges of a fixed $G$. Suppose
+\begin{enumerate}
+\item the total mass in the source parents sent outside the retained rectangles
+and the total mass received in the target parents from outside them both tend
+to zero,
+\item on each retained rectangle the density relative to the product reference
+is a positive row factor times a positive column factor times
+$K_{B,ij}+o(1)$, with uniform error,
+\item the triples $(K_B,a_B,b_B)$ stay in a compact family of positive weights
+and margins with a strictly positive feasible matrix on $G$ for each triple.
+\end{enumerate}
+Then the retained masses in each parent agree with
+$m_B\mathcal S_G(K_B;a_B,b_B)$ up to errors whose absolute sum tends to zero.
+\end{lem}
+\begin{proof}
+After integration on the rectangles and division by $m_B$ the entries still
+have the form $u_i(K_{B,ij}+o(1))v_j$, with new positive factors, since the
+weighted average of the error has the same bound. The sum of the two relative
+margin deficits, averaged with weights $m_B$, tends to zero.
+
+For a sequence of parents whose relative deficits vanish, extract limits
+of the triples and of the normalized matrices. The latter limit $P$ has the
+desired margins. Every even cycle satisfies the identity equating the
+products of $P_{ij}/K_{ij}$ on its two alternating edge sets. If some entry
+were zero, subtract $P$ from a strictly positive feasible matrix. Orient
+positive differences from rows to columns and negative differences in reverse.
+The absolute differences give a circulation, so the missing edge lies on a
+directed cycle. Its negative-difference edges all have positive $P$, violating
+the identity. Thus $P$ is positive. Taking logarithms along a spanning forest
+and then using the cycle identities on the remaining edges gives the factorization.
+This also proves continuity of $\mathcal S_G$ in the stated family. Compactness
+makes the conclusion uniform at small deficits. Parents with deficit greater
+than a fixed threshold have vanishing total weight, proving the claim.
+\end{proof}
+
+\subsection{Building the contact cycle}
+By taking two-dimensional affine slices, rescaling both variables near the
+given point and dividing the cost by the square of the scale, we may assume
+that the cost is arbitrarily close in $C^2$ to $-x\cdot y$ on fixed bounded
+boxes. Indeed subtract the pure terms $c(x,0)+c(0,y)-c(0,0)$ in centered
+coordinates, use linear maps reducing the chosen mixed minor to $-\mathrm{Id}$,
+and apply continuity of the second derivatives. Multiplication by a positive
+constant only rescales temperature.
+
+Indices are taken modulo four. Let $a_i$ be the four unit coordinate directions
+in cyclic order, starting at $(1,0)$. Set $b_i=a_i+a_{i+1}$. With the model
+cost, the two edges $(i,i),(i+1,i)$ incident to column $i$ have cost $-1$,
+and all other entries are $1$. Write $G$ for these eight edges. For a nearby
+cost we first arrange
+\begin{equation}\label{eq:cycle}
+ \sum_i [c(a_i,b_i)-c(a_{i+1},b_i)]=0 .
+\end{equation}
+Only $b_0$ needs to move slightly in the direction $a_1-a_0$, since the
+directional derivative of the left side in the model is $2$. Equation
+\eqref{eq:cycle} allows row and column constants $u_i(0),v_j(0)$ with
+$u_i(0)+v_j(0)=c(a_i,b_j)$ on $G$, by successive solution around the cycle.
+The other slacks stay strictly positive by continuity.
+
+Let $J$ be rotation by $\pi/2$. From $x_i(0)=a_i$, $y_j(0)=b_j$ solve
+\begin{align*}
+ x_i'&=p_i J
+    [c_x(x_i,y_{i-1})-c_x(x_i,y_i)],\\
+ y_j'&=q_j J
+    [c_y(x_j,y_j)-c_y(x_{j+1},y_j)] ,
+\end{align*}
+where $p_i,q_j>0$. These $C^1$ vector fields give short embedded arcs,
+disjoint on each side. Along each edge the first-variable derivative paired
+with $x_i'$ is independent of the incident column, and the second-variable
+derivative paired with $y_j'$ is independent of the incident row. Use these
+as $u_i',v_j'$ to extend the constants along the arcs. Then
+\[
+  D_{ij}(s,t)=c(x_i(s),y_j(t))-u_i(s)-v_j(t)
+\]
+vanishes with both first derivatives at $s=t$ on each edge. At the model
+initial data the velocities are $p_i J(b_i-b_{i-1})$ and
+$q_j J(a_{j+1}-a_j)$. Therefore on $G$ the initial values of
+\[
+ H_{ij}(s,t)=-\partial_s\partial_t D_{ij}(s,t),\qquad
+ h_{ij}(s)=H_{ij}(s,s)/2
+\]
+are $2p_iq_j$ and $p_iq_j$, respectively. Indeed $b_i-b_{i-1}=2a_{i+1}$, so for $i=j$ and $i=j+1$ alike,
+\[
+ (b_i-b_{i-1})\cdot(a_{j+1}-a_j)=2 .
+\]
+The common rotation preserves this dot product.
+For sufficiently small perturbations and short common interval $[0,L]$
+all the $H_{ij}$ on $G$ are bounded above and below by positive constants.
+Integrating the mixed derivative over a triangle now gives, uniformly,
+\begin{equation}\label{eq:tangent}
+  D_{ij}(s,t)\asymp |s-t|^2,\qquad
+  D_{ij}(s,t)=h_{ij}(s)|s-t|^2+o(|s-t|^2)
+  \quad ((i,j)\in G).
+\end{equation}
+For instance for $s<t$ integrate $H_{ij}(v,w)$ over $s\le v\le w\le t$.
+The nonedges still have uniformly positive slack. All uses of $\asymp$
+denote two-sided bounds by fixed positive multiples.
+
+\subsection{Two temperatures and the limiting plans}
+Let $l_n=\ell\,2^{-n^2}$ for $n\ge1$ with $0<\ell<L$, and let $\rho$ be
+the law of $s=\sum_{n\ge1}l_n\xi_n$ with independent fair bits $\xi_n$.
+The support is in $[0,L]$ and the expansion is unique by separation.
+Use the uniform mixture of the four pushforwards of $\rho$ on each side.
+The zero-slack plans include both perfect matchings with $s=t$.
+
+At temperature $\eps_n=l_n^2$ group the parameters by the first $n-1$ bits.
+Each parent has mass $2^{1-n}$ including all four labels. Its cells are labeled
+by $(i,\xi_n)$ on the left and $(j,\xi_n')$ on the right. Edges connect
+every pair of bits whenever $(i,j)\in G$. In such a rectangle the kernel
+$\exp(-D_{ij}/\eps_n)$ differs uniformly by $o(1)$ from
+\[
+ K_{i\alpha,j\beta}=
+   \begin{cases}
+    1&\alpha=\beta,\\
+    \exp(-h_{ij}(s_B))&\alpha\ne\beta,
+   \end{cases}
+\]
+where $s_B$ is the prefix sum. This follows from \eqref{eq:tangent} and
+$\sum_{m>n} l_m=o(l_n)$.
+
+Here is a useful leakage estimate. Couple equal labels within each prefix of
+length $n$, independently inside those cells. This has entropy $(n+2)\log 2$
+and mean slack $O(l_{n+1}^2)$. Thus the minimizing mean slack at $\eps_n$
+is $O(n l_n^2)$. Different parents have separation at least $l_{n-1}/2$
+for large $n$. By \eqref{eq:tangent}, the mass outside the retained rectangles
+is $O(n l_n^2/l_{n-1}^2)=o(1)$. The same estimates work at
+$\eps_n'=l_n l_{n-1}$, with bound $O(n l_n/l_{n-1})$. At this second temperature
+the retained kernel tends uniformly to $1$.
+
+Apply Lemma~\ref{lem:local}. The two bit values can be flipped simultaneously,
+so after summing over them the finite scaling is that of the edge weights
+\[
+ M_{ij}(s)=1+\exp(-h_{ij}(s))
+\]
+with uniform four-point margins. Indeed lifting the row and column factors
+of this smaller scaling, dividing the resulting entries on the larger graph
+by two, gives the required eight-point margins. At $\eps_n'$ the weights
+are all $2$. A matrix on the cycle with uniform margins puts $w/4$ on $(i,i)$
+and $(1-w)/4$ on $(i+1,i)$. The cycle identity gives
+\begin{equation}\label{eq:odds}
+  \left(\frac{w(s)}{1-w(s)}\right)^4
+  =\frac{\prod_i M_{ii}(s)}{\prod_i M_{i+1,i}(s)} .
+\end{equation}
+Thus the weak limits choose the first matching with conditional probabilities
+$w(s)$ and $1/2$, respectively, at the common parameter $s\sim\rho$.
+To see weak convergence, replace each test function on a retained rectangle by
+its value at the prefix on the two arcs. Uniform continuity makes the integrated
+error tend to zero. The same replacement for the proposed limit works since
+$w$ is continuous.
+
+Take $p_0=q_0=1/10$ and the other speeds equal to $10$. At the model initial
+point the right side is
+\[
+ \frac{(1+\ee^{-1/100})(1+\ee^{-100})}{(1+\ee^{-1})^2}>1
+\]
+(using $\ee^{-1}<3/8$ and $\ee^{-1/100}>99/100$).
+The inequality persists on the entire short interval for small perturbations.
+The two limits are distinct, proving Theorem~\ref{thm:plane}. \hfill$\square$

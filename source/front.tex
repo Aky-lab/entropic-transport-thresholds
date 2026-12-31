@@ -1,0 +1,105 @@
+\thispagestyle{empty}
+\noindent{\color{accent}\sffamily\bfseries ANALYSIS AND PROBABILITY}
+\par\vspace{11pt}
+{\raggedright\noindent\color{ink}\fontsize{25}{29}\selectfont\bfseries
+Two dimension thresholds for\\
+entropic optimal transport\par}
+\vspace{8pt}
+\noindent{\large\textbf{Akram Younso}}\quad{\small Project director and contact person}\\[2pt]
+{\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\par\medskip
+\noindent{\color{accent}\rule{\linewidth}{0.7pt}}
+\par\medskip
+\noindent\textbf{Abstract.}
+For squared Euclidean distance we study what survives as the entropy penalty
+vanishes, allowing arbitrary compactly supported probability measures. We
+obtain two sharp thresholds. Every pair of marginals has convergent transport
+plans exactly in dimension one. Every pair has uniformly convergent normalized
+Schrödinger potentials exactly in dimensions one and two. The latter is equivalent
+to a full large-deviation principle. In the plane the plan can oscillate even
+though the exponential rates converge. In three dimensions the plan can be
+unique in the limit while its potentials have an infinite-dimensional set of
+limits. The local mechanisms extend to smooth costs with invertible mixed
+Hessian. Additional results concern smooth curves, Brownian interpolation,
+distance on trees, prescribed cluster sets for smooth costs, and the converse
+from weak large deviations on Polish spaces.
+
+\bigskip
+\noindent{\bfseries\color{ink}Universal convergence for squared distance}\par
+\smallskip
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\hline
+\rule{0pt}{15pt}Ambient dimension & Plans & Normalized potentials & Full LDP\\[3pt]
+\hline
+\rule{0pt}{15pt}$1$ & Yes & Yes & Yes\\
+$2$ & Can fail & Yes & Yes\\
+$3$ and above & Can fail & Can fail & Can fail\\[3pt]
+\hline
+\end{tabular*}
+\par\medskip
+\noindent The quantifier is over all compactly supported marginals. Each
+failure is an existence assertion. An absolutely continuous source for
+quadratic transport has a unique optimal plan and hence plan convergence.
+
+\bigskip
+\noindent{\bfseries\color{ink}How to read the paper}\par
+\smallskip
+\noindent The shortest route through the main result is Sections
+\ref{sec:basic}--\ref{sec:primal}, \ref{sec:track} and \ref{sec:area}.
+The independent inverse problem in Section~\ref{sec:univ} asks how to choose
+a smooth cost so that every prescribed limiting plan occurs and no others do.
+Section~\ref{sec:polish} needs only the basic definitions.
+
+\vfill
+\noindent{\small\color{muted}The Lean supplement verifies the planar squared-cost scaling equations,
+uniform potential convergence and large-deviation bounds. See Section~\ref{sec:formal}.}
+\newpage
+
+\section{Main results and context}\label{sec:intro}
+
+A cost can admit several optimal ways to transport mass. Penalizing the
+relative entropy of a plan makes the positive-temperature problem strictly
+convex. Does decreasing the penalty pick out one optimum? A second question
+concerns what happens far from typical pairs. Do their probabilities have
+a definite exponential decay rate even when the plan itself fails to settle?
+
+\begin{thm}[Dimension thresholds]\label{thm:main}
+For $c(x,y)=|x-y|^2/2$ on $\R^d$ with $d\ge1$, the universal convergence
+statements on the first page hold. More generally, let $c$ be $C^2$ on a product
+of open boxes in $\R^d$ with invertible mixed Hessian everywhere. For compactly
+supported marginals in these boxes the same table holds, with each failure
+realizable in arbitrarily small product neighborhoods of any interior point.
+\end{thm}
+\begin{proof}
+The positive entries follow from Section~\ref{sec:cut} and
+Corollary~\ref{cor:ldp}. Theorems~\ref{thm:plane} and \ref{thm:rough}
+give the two counterexamples. These theorems use only a mixed minor of
+the indicated size at one point.
+\end{proof}
+
+Three ideas account for the difference between the columns. For the potentials,
+a balance law across separated cuts rules out gaps in the range of a difference
+of two candidates. In dimension two, a quadratic bound on this difference
+then forces it to be constant. For the plans, a cycle of contacts can have
+different finite scaling matrices at arbitrarily close spatial scales. This
+changes the proportions of the optimal matchings without changing their
+leading exponential costs. In dimension three a curve can have squared chord
+length comparable to its parameter increments. This allows antisymmetric cost
+increments to accumulate while the transverse width of the plan goes to zero.
+
+\smallhead{Relation to previous work}
+The compactness and large-deviation questions are developed in
+Bernton--Ghosal--Nutz \cite{BGN} and Nutz--Wiesel \cite{NW}.
+Uniqueness of the ordinary dual optimizer implies convergence of the normalized
+potentials. See also Staudt--Hundrieser--Munk \cite{SHM} and Ford \cite{Ford}
+for uniqueness results. The balanced cut argument also treats nonunique
+ordinary dual optimizers. Gwóźdź \cite{Gwozdz} proves connectedness of the
+primal cluster set in a general Polish setting and gives a compact Lipschitz
+example with more than one limit using a Cantor group. Alternating scales
+also occur in statistical mechanics, for example in van Enter--Ruszel
+\cite{ER}. Our planar argument instead fixes the cost locally and varies
+the supports. The inverse theorem keeps the marginals and the zero relation
+fixed. Neither construction uses an arithmetic or tensor inequality.
+\par\medskip
+\noindent{\small\color{muted}All topological statements about measures below
+use weak convergence unless another topology is specified.}

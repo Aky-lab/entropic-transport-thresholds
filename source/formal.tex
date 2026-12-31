@@ -1,0 +1,72 @@
+\section{What the formal proof checks}\label{sec:formal}
+
+The companion Lean project proves the positive planar result for squared
+distance directly from the marginal equations. Its parameter spaces are
+arbitrary compact metric spaces with full-support Borel probabilities.
+Each space has two continuous real coordinate functions. The coordinates
+need not be injective. For example, on a line take the second coordinate
+identically zero. The normalization is $f(x_0)=0$ for a fixed source point.
+Changing to mean zero is a continuous operation on pairs in the uniform norm.
+
+\smallhead{Statements}
+In the namespace \texttt{Selection}, \texttt{planarTheorem} proves existence
+and uniqueness of the continuous normalized pair at every inverse temperature
+$b>0$, feasibility of a limiting pair, and uniform convergence for all real
+$b\to\infty$. With $I=c-f-g$ for that limit, \texttt{planarLDP} proves the
+following exponential bounds on integrals of the solution density,
+writing $P_b$ for integration against that density. Given $\eta>0$, for all
+sufficiently large $b$,
+\[
+ P_b(A)\le \exp\{-b(a-\eta)\}
+ \quad\text{for every Borel } A\text{ and every lower bound }a\text{ of } I|_A.
+\]
+For an open $U$ and $z\in U$, for all sufficiently large $b$ depending also
+on $U,z$, one has $P_b(U)\ge\exp\{-b(I(z)+\eta)\}$. These are the bounds
+of Corollary~\ref{cor:ldp} in exponential form.
+
+\smallhead{A direct proof of existence}
+Here is the alternative to Schauder used in the code. For a fixed $b=1/\eps$
+use the two maps from Lemma~\ref{lem:basic}, $T=F G$ and
+$S f=T f-T f(x_0)$. Both one-sided maps are nonexpansive in the sup norm.
+If two inputs agree in order in one direction at some point and in the
+opposite direction at some possibly different point, and the inputs differ,
+the output distance is strictly smaller. Indeed the integral comparison
+with the two extreme constant shifts is strict by full support, and the
+output distance is attained by compactness.
+
+Minimize $\|T f-f\|_\infty$ over the compact closure of the range of $S$.
+The two inputs $T f,f$ satisfy the order condition, since $(T f,G f)$ and
+$(f,G f)$ each define a density of total mass one. If $T f\ne f$, then
+\[
+  \|T(S f)-S f\|_\infty=\|T(T f)-T f\|_\infty<\|T f-f\|_\infty,
+\]
+where the equality uses commutation of $T$ with addition of constants.
+This contradicts minimality. The fixed point yields a normalized solution.
+The same strict inequality gives uniqueness.
+
+\smallhead{Finding common contacts without a limiting plan}
+Write $S_1,S_2$ for the slacks of two candidate limits. Their difference
+is additive in the two variables, so its integral is fixed by the marginals.
+Along a subsequence giving $S_i$, write $r_b$ for the prelimit slack.
+The elementary inequality $r_b\exp(-b r_b)\le1/b$ and uniform convergence
+give $\int S_i\,\mathrm dP_b\to0$, since feasibility gives $S_i\ge0$.
+Comparing the two subsequences shows that both expected slacks tend to
+zero on both subsequences.
+
+Let $E=\{S_1=S_2=0\}$. For any continuous $w$ nonpositive on $E$ and
+any $\eta>0$, compactness gives $w\le\eta+K_\eta(S_1+S_2)$. If $w$ is
+additive, its fixed integral is therefore nonpositive. Taking positive
+tests on the individual factors shows that both projections of $E$ are
+surjective. For clopen sets whose indicators agree on $E$, apply the
+same argument to both signs of their difference. The crossing masses are
+equal. Comparing exponential integrals across the cut now proves the
+balance used in Lemma~\ref{lem:gap}. The grid proof of Lemma~\ref{lem:sard}
+then forces agreement of the normalized candidates.
+
+\smallhead{Boundary of the check}
+The equivalence of the marginal equations with entropy minimization is the
+short relative-entropy argument in Lemma~\ref{lem:basic}. It is outside
+this formalization. The negative examples, the general mixed-Hessian
+extension, and the remaining applications in this article are also outside
+the check. The source bundle records the exact Lean and Mathlib versions
+and the axiom reports for the main declarations.

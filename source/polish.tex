@@ -1,0 +1,154 @@
+\section{What a weak LDP determines}\label{sec:polish}
+
+The remark before Proposition 4.5 in Nutz and Wiesel \cite{NW} asks how far
+one can extend the converse from large deviations to convergence of potentials.
+Here is a version for the full Polish setting in the $L^1$ topology. Compact-set
+upper bounds suffice. The failure of the reverse implication below occurs
+already for a bounded cost.
+
+Let $X_i$ be Polish spaces with full-support probabilities $\mu_i$,
+$1\le i\le k$, $2\le k<\infty$, and $\lambda=\bigotimes_i\mu_i$. Let
+$c\ge0$ be finite, continuous and in $L^1(\lambda)$. We use the usual
+integrable Schrödinger potentials, normalized with zero integral on the first
+$k-1$ factors, so that
+\[
+  \pi_n=\exp((H_n-c)/\eps_n)\lambda,\qquad
+  H_n(x)=\sum_i f_{i,n}(x_i),\qquad \eps_n\downarrow0.
+\]
+Only this factorization with integrable functions and the fixed marginal
+equations are needed. In particular the proof applies to the two-marginal
+setting of \cite{NW}. A weak LDP has the open lower bound and compact upper
+bound, with a lower semicontinuous rate $I$ allowed to take the value $+\infty$.
+
+\begin{thm}\label{thm:polish}
+If the plans satisfy a weak LDP at speed $1/\eps_n$, then there are normalized
+Kantorovich potentials $f_i$ such that
+\[
+  f_{i,n}\to f_i\ \text{in } L^1(\mu_i),\qquad
+  I(x)=c(x)-\sum_i f_i(x_i)\quad\text{for all }x.
+\]
+Here the representatives can be taken upper semicontinuous with values
+in $[-\infty,\infty)$ and are finite almost everywhere. If $I$ is finite
+everywhere these representatives are real valued everywhere.
+\end{thm}
+
+\begin{proof}
+\emph{Local form of the rate.}
+Use a maximum product metric, so balls are rectangles. For every $x$,
+\begin{equation}\label{eq:localrate}
+ \lim_{r\downarrow0}\limsup_n \eps_n\log\pi_n(B_r(x))
+ =\lim_{r\downarrow0}\liminf_n \eps_n\log\pi_n(B_r(x))=-I(x).
+\end{equation}
+The lower bound is immediate. If the upper bound fails, there are $r_j\to0$
+and a subsequence giving an exponent strictly above $-I(x)$ by a fixed
+threshold (or above a fixed finite threshold if $I(x)=\infty$).
+Choose compact subsets $C_j$ of these balls capturing at least half the
+corresponding mass. For every $m$, $\{x\}\cup\bigcup_{j\ge m} C_j$ is compact,
+by the shrinking radii. Apply the compact upper bound there and then let
+$m\to\infty$, using lower semicontinuity at $x$. This gives a contradiction.
+
+The measures $\Lambda_n=\ee^{c/\eps_n}\pi_n$ are products with factors
+$\ee^{f_{i,n}/\eps_n}\mu_i$. On sufficiently small balls the cost is bounded.
+By \eqref{eq:localrate} the corresponding local log masses of $\Lambda_n$
+have both limits $H(x)=c(x)-I(x)$. By tightness of couplings with fixed
+marginals, there is a weak cluster plan $\gamma$. Its support has $I=0$
+by \eqref{eq:localrate} and the open-set inequality for weak convergence.
+Fix $z$ in this support and let $z[i:u]$ denote replacement of its $i$th
+coordinate by $u$. Products of equal-radius rectangle masses satisfy
+\[
+ \Lambda_n(B_r(x))\Lambda_n(B_r(z))^{k-1}
+     =\prod_i\Lambda_n(B_r(z[i:x_i])) .
+\]
+Taking scaled logarithms and the two local limits gives
+\begin{equation}\label{eq:anchored}
+ H(x)+(k-1)H(z)=\sum_i H(z[i:x_i]).
+\end{equation}
+Indeed when the terms are finite one can bound the limsup and liminf of
+each sum by the sums of individual bounds, with arbitrarily small errors
+as $r\to0$. If any term has limit $-\infty$, all the others are locally
+bounded above, so the entire side has that limit.
+
+\emph{Identification.}
+Equation \eqref{eq:anchored} writes $H=\sum f_i$ with upper semicontinuous
+summands, initially with arbitrary allocation of the constant.
+They are finite on the coordinate projections of $\st\gamma$, hence almost
+everywhere. They have integrable positive parts, since $H\le c$ and for
+each $i$ one can fix the other coordinates at finite values of their
+summands with an integrable cost slice by Fubini. On $\gamma$ the sum equals
+$c\ge0$, so negative parts are integrable as well. Normalize the resulting
+potentials. Feasibility $H\le c$ and equality on $\gamma$ give optimality.
+
+\emph{Convergence.}
+From any subsequence extract a further one with $\eps_n\le1/n$ after
+relabelling. We claim $\limsup_n H_n\le H$ $\lambda$-almost everywhere.
+For a rational $q$ and each $x$ with $H(x)<q$, there is a ball $B$ about $x$
+and $\xi>0$ with $\Lambda_n(B)\le\exp((q-\xi)/\eps_n)$ eventually.
+Cover $\{H<q\}$ by countably many such balls, using second countability.
+Since $\Lambda_n=\ee^{H_n/\eps_n}\lambda$,
+$\lambda(B\cap\{H_n\ge q\})\le\exp(-\xi/\eps_n)$ there. Borel--Cantelli
+and countably many $q$ give the claim.
+
+Finally, $m_n=\int H_n\dd\lambda=\int c\dd\pi_n+\eps_n\KL(\pi_n\Vert\lambda)
+\ge\int H\dd\lambda\ge0$. This identity is legitimate because
+$H_n$ is integrable under $\pi_n$ by the marginals, and the negative
+part of the log density is integrable under $\pi_n$, which also implies
+integrability of $c$ there. Jensen's inequality in each marginal equation gives
+\[
+ H_n(x)\le\sum_i\int c(x_i,x_{-i})\dd\mu_{-i}(x_{-i})-(k-1)m_n
+ \quad\text{almost everywhere}.
+\]
+Thus $(H_n-H)_+$ is dominated by an integrable function and tends to zero
+almost everywhere along the extraction. Its integral controls that of
+$(H_n-H)_-$ by the bound on $m_n$. This proves $L^1$ convergence of the
+sums, and conditional integration under the product law recovers the normalized
+summands. The extraction argument yields convergence along the original
+sequence.
+\end{proof}
+
+\subsection{Converging potentials without even a weak LDP}
+
+\begin{prop}\label{prop:count}
+There are a compact countable source, a countable discrete target and a
+continuous cost in $[0,1]$ for which the plans converge in total variation
+and the potentials in $L^1$, but no weak LDP holds.
+\end{prop}
+\begin{proof}
+Give the positive integers weights $p_i>0$ summing to one. Use the same weights
+on $x_i=1/i$ with limit point $0$ of mass zero and on the discrete labels $i$.
+The cost is zero on $(x_i,i)$ and one elsewhere, including at the limit point.
+It is continuous. Put $B=1/\eps$, $r=\ee^{-B}$. By symmetry on the labels
+the density is $b_i b_j$ on the diagonal and $r b_i b_j$ off it, where
+\begin{equation}\label{eq:count}
+ 1=(1-r)p_i b_i^2+r T b_i,\qquad T=\sum_i p_i b_i.
+\end{equation}
+These equations follow from symmetric scaling, or directly by choosing
+the positive roots for a given $T$ and solving the continuous decreasing
+fixed-point equation on $T>0$. The right side in this fixed-point equation
+is at most $1/(rT)$ and bounded below near zero by any single term.
+One has $1\le T\le r^{-1/2}$ by integrating the density and bounding the
+kernel between $r$ and one. For each fixed label $b_i\to p_i^{-1/2}$.
+Also $b_i\le1/r$ and $1\le b_i^2+b_i$, so the symmetric potentials
+$\eps\log b_i$ converge in $L^1$ to zero. This also holds after normalization.
+The diagonal probabilities converge pointwise to $p_i$ and sum in the limit
+to one, giving total variation convergence.
+
+Choose $S_1=16$, $S_{j+1}=S_j^4$. For each $j$ give a block of
+$\lceil\exp(2S_j)\rceil$ consecutive labels total mass $\exp(-\sqrt{S_j})$
+divided equally, reserving label $1$ for the remaining positive mass. At
+$B=S_j$ each label in block $j$ has $p_i\le r^2$. By \eqref{eq:count} and
+$T\le r^{-1/2}$, $b_i\ge1/(2\sqrt r)$ on this block. Thus
+$\log T/B\to1/2$ along these temperatures. At $B=S_j^{3/2}$ the first
+$j$ blocks and label $1$ contribute at most $O(j\exp(S_j))$ to $T$,
+using $b_i\le((1-r)p_i)^{-1/2}$. The remaining contribution is
+$O(\exp(B-S_j^2))$ by $b_i\le1/r$. Thus $\log T/B\to0$ on this sequence.
+
+The compact open rectangle $(X\setminus\{x_1\})\times\{1\}$ has mass
+$r p_1 b_1(T-p_1 b_1)$. The last factor is bounded below for large $B$
+by any fixed label other than $1$. Its scaled log probability has two
+limits, $-1/2$ and $-1$. A weak LDP forces a single limit on a compact open
+set, which proves the assertion.
+\end{proof}
+
+The obstruction here concerns the compact upper and open lower bounds
+together. Failure of the upper bound on noncompact closed sets is a different
+issue, studied in \cite{GwozdzTail}.

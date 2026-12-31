@@ -1,0 +1,100 @@
+\section{Balanced cuts and dimension two}\label{sec:cut}
+
+Fix an optimal plan $\gamma$, and set $E=\st\gamma$. Its projections are $X,Y$.
+Call a continuous optimal pair \emph{balanced} if its slack $I=c-f-g$ satisfies
+\begin{equation}\label{eq:cut}
+ \min_{A\times B^c} I=\min_{A^c\times B} I
+\end{equation}
+whenever $A\subset X$, $B\subset Y$ are both closed and open in their supports
+and $0<\mu(A)=\nu(B)<1$.
+
+\begin{lem}[No gap in the difference]\label{lem:gap}
+Every limit pair is balanced. If $(f,g),(\tilde f,\tilde g)$ are balanced, the range
+of $h=f-\tilde f$ on $X$ is an interval.
+\end{lem}
+\begin{proof}
+Every coupling assigns equal masses to the two crossing rectangles. For a limit
+pair take $\eps\log$ of these masses along the defining subsequence and use
+Corollary~\ref{cor:ldp} on the two open and closed sets. This proves balance.
+On $E$ one has $h(x)=k(y)$ for $k=\tilde g-g$. If the range had a gap, choose
+$a<b$ bracketing that gap with all values in $(-\infty,a]\cup[b,\infty)$ and
+both sides attained. The sets $A=\{h\ge b\},\,B=\{k\ge b\}$ meet the hypotheses
+by full support and the coupling $\gamma$. Now $I=\tilde I-h+k$ is at least
+$b-a$ lower than $\tilde I$ on $A\times B^c$ and at least $b-a$ higher on
+$A^c\times B$. This contradicts balance for both pairs.
+\end{proof}
+
+The next elementary version of a critical-value estimate is useful because
+the set on which it is used can be very irregular.
+\begin{lem}\label{lem:sard}
+For an arbitrary $D\subset\R^2$, if $|u(z)-u(z')|\le C|z-z'|^2$ on $D$,
+then $u(D)$ has Lebesgue outer measure zero.
+\end{lem}
+\begin{proof}
+After division by a positive constant take $C=1$. For a half-open square
+$Q$ of side $a>0$, set
+\[
+  R(Q)=\frac{|u(D\cap Q)|^*}{a^2},\qquad M=\sup_Q R(Q),
+\]
+where $|\cdot|^*$ denotes outer length. The diameter estimate gives $M\le2$.
+If $M>0$, fix an integer $N$ with $32/N<M$. Split any $Q$ into $N^2$
+half-open squares of side $r=a/N$.
+
+If one square is empty of $D$, subadditivity gives
+$R(Q)\le(1-N^{-2})M$. Otherwise choose a representative of $D$ in each
+square. From a fixed corner square to any other there is a path of at most
+$2(N-1)$ horizontal and vertical steps. Include a final step to any
+point of $D$ in the last square. Each step changes $u$ by at most $8r^2$,
+since neither coordinate changes by more than $2r$. All values in the
+parent therefore lie within $16Nr^2$ of the fixed representative's value.
+Thus $R(Q)\le32/N$. Both bounds are strictly below $M$, uniformly in $Q$,
+contradicting its definition. A countable cover finishes the proof.
+\end{proof}
+
+\begin{thm}[Selection of the dual pair]\label{thm:positive}
+Suppose $X,Y\subset\R^d$, $d\le2$, and $c$ is $C^2$ near the product.
+If the mixed Hessian $c_{xy}$ is invertible on $E$, there is exactly one
+normalized balanced pair. The normalized Schrödinger potentials converge
+uniformly to it, and the plans satisfy a full LDP.
+\end{thm}
+\begin{proof}
+For two points $(x,y),(x',y')\in E$ put
+\[
+  D_c=c(x,y')+c(x',y)-c(x,y)-c(x',y').
+\]
+This is a sum of the two crossed slacks for either pair. It is nonnegative, and
+$|h(x)-h(x')|\le D_c$ since the change of a crossed slack is the signed
+difference of the two $h$ values. For $c=\frac12|x-y|^2$ this gives
+\[
+ |h(x)-h(x')|\le(x-x')\cdot(y-y')
+       \le \tfrac14 |(x+y)-(x'+y')|^2 .
+\]
+Thus $h$ factors on $E$ through a quadratically continuous function of $x+y$.
+
+In general, independent linear changes of coordinates at any given contact make
+$c_{xy}=-\mathrm{Id}$ there. In a small closed product box the rectangular
+increment formula gives, with $a=x-x'$, $b=y-y'$ in the new coordinates,
+$|D_c-a\cdot b|\le |a||b|/2$. Consequently $|a+b|^2\ge
+(|a|^2+|b|^2)/2$ and $D_c\le 3|a+b|^2/2$.
+On each of finitely many such boxes covering $E$ the same factorization holds.
+Lemma~\ref{lem:sard} (embed a line in the plane if necessary) gives a null
+range. By Lemma~\ref{lem:gap} this range is a singleton. Normalization, followed
+by Lemma~\ref{lem:basic} and Corollary~\ref{cor:ldp}, proves the result.
+\end{proof}
+
+\smallhead{A criterion in all dimensions}
+For the quadratic cost the same proof works when the midpoint set
+$\{(x+y)/2:(x,y)\in E\}$ is countably $2$-rectifiable up to a set of zero
+two-dimensional Hausdorff measure. Indeed a Lipschitz parametrization pulls
+the quadratic estimate back to a subset of the plane, where one may take
+bounded pieces and extend to their closures. A Hausdorff-null remainder has
+null image by the diameter bound. This includes every midpoint set of
+Hausdorff dimension below two.
+
+\smallhead{The one-dimensional plan}
+On intervals where $c_{xy}$ has fixed strictly negative sign, the rectangular
+increment gives $(x-x')(y-y')\ge0$ on $E$. Hence for any thresholds the two
+events $x\le a$ and $y\le b$ are nested modulo null sets under $\gamma$.
+The joint distribution function is the minimum of the two marginal distribution
+functions. Positive sign is reduced to negative by reflecting $y$. This proves
+uniqueness and plan convergence in dimension one, including atomic marginals.
