@@ -1,4 +1,4 @@
-# Two dimension thresholds for entropic optimal transport
+# Sharp Dimension Thresholds for Convergence in Entropic Optimal Transport
 
 [Preprint v1.2](paper.pdf) · [LaTeX](source/main.tex) · [Changes](CHANGELOG.md)
 
